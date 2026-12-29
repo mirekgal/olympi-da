@@ -2,7 +2,11 @@
 <html lang="cs" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Olympiáda" />
+  <meta name="theme-color" content="#090b16" />
   <title>Silvestrovská olympiáda • Párty Hry</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,6 +91,84 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==================== iPAD & TABLET OPTIMALIZACE (v18) ==================== */
+    html, body {
+      overscroll-behavior-y: none;
+      -webkit-touch-callout: none;
+    }
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    button, a, select, label {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+    /* Zabránění automatickému zoomu v iPadOS Safari při fokusu inputu */
+    input[type="text"], input[type="number"], textarea, select {
+      font-size: 16px;
+    }
+    /* Větší range slider pro pohodlné ovládání prstem na iPadu */
+    input[type="range"] {
+      height: 10px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 28px;
+      height: 28px;
+    }
+    /* iPad Portrait & Landscape (768px+) */
+    @media (min-width: 768px) {
+      header button, header select {
+        min-height: 42px;
+      }
+      #cardBox {
+        min-height: 400px;
+        padding: 2rem !important;
+      }
+      #cardText {
+        font-size: 1.5rem;
+        line-height: 1.45;
+      }
+      #cardActions button {
+        min-height: 58px;
+        font-size: 1.05rem;
+      }
+      #shPlayersCatchGrid button,
+      #ttbPlayersGrid button,
+      #prPlayersGrid button,
+      #hgRemainingGrid button,
+      #ppCrossPlayersGrid button,
+      #ppRankRemainingGrid button {
+        min-height: 82px;
+        padding: 1rem !important;
+      }
+      #scCupsGrid button {
+        min-height: 128px;
+      }
+      #arNumbersGrid button {
+        min-height: 68px;
+      }
+      #hubScreen .hub-game-card {
+        min-height: 185px;
+      }
+    }
+    /* Plovoucí pravý horní panel (Uložit JSON + Tajný přístup) */
+    #topRightQuickBar {
+      top: calc(env(safe-area-inset-top) + 10px);
+      right: calc(env(safe-area-inset-right) + 12px);
+    }
+    /* Plynulé dotykové scrollování */
+    .overflow-x-auto, .overflow-y-auto {
+      -webkit-overflow-scrolling: touch;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-fuchsia-500/30 selection:text-white">
@@ -97,8 +179,18 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 border border-white/15 text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300 text-center max-w-[90vw]"></div>
 
+  <!-- RYCHLÉ ULOŽENÍ DO JSON + TAJNÝ PŘÍSTUP (VŽDY PO RUCE NA iPADU) -->
+  <div id="topRightQuickBar" class="fixed z-30 flex items-center gap-2">
+    <button id="quickSaveJsonBtn" type="button" class="glass px-3.5 py-2 rounded-xl border border-cyan-400/40 bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-100 text-xs sm:text-sm font-black shadow-lg shadow-black/30 transition active:scale-95 flex items-center gap-1.5" title="Uložit celou olympiádu do JSON souboru">
+      <span>💾</span><span>Uložit JSON</span>
+    </button>
+    <button id="secretAccessIconBtn" type="button" class="glass w-9 h-9 rounded-xl border border-white/10 bg-slate-900/50 text-slate-400 hover:text-white opacity-40 hover:opacity-100 transition active:scale-95 flex items-center justify-center text-sm" title="Tajný přístup" aria-label="Tajný přístup">
+      🔒
+    </button>
+  </div>
+
   <!-- ==================== OLYMPICS HUB SCREEN ==================== -->
-  <div id="hubScreen" class="max-w-3xl mx-auto px-4 py-6 sm:py-10">
+  <div id="hubScreen" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <div class="text-center mb-6">
       <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 text-xs font-bold tracking-wider uppercase">
@@ -142,9 +234,9 @@
     </div>
 
     <!-- DISCIPLÍNY (HRY) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
       <!-- Karta: Get Wet -->
-      <button id="openGetWetBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-cyan-500/30 hover:border-cyan-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-cyan-500/10 flex flex-col justify-between">
+      <button id="openGetWetBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-cyan-500/30 hover:border-cyan-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-cyan-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/25 to-fuchsia-500/25 border border-cyan-400/30 flex items-center justify-center text-2xl shrink-0">💦</span>
@@ -164,7 +256,7 @@
       </button>
 
       <!-- Karta: Beer Pong -->
-      <button id="openBeerPongBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-amber-500/30 hover:border-amber-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-amber-500/10 flex flex-col justify-between">
+      <button id="openBeerPongBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-amber-500/30 hover:border-amber-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-amber-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/25 to-rose-500/25 border border-amber-400/30 flex items-center justify-center text-2xl shrink-0">🍺</span>
@@ -184,7 +276,7 @@
       </button>
 
       <!-- Karta: Alkoholová ruleta -->
-      <button id="openRouletteBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-rose-500/30 hover:border-rose-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-rose-500/10 flex flex-col justify-between">
+      <button id="openRouletteBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-rose-500/30 hover:border-rose-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-rose-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/25 to-slate-800/80 border border-rose-400/30 flex items-center justify-center text-2xl shrink-0">🎡</span>
@@ -204,7 +296,7 @@
       </button>
 
       <!-- Karta: Háček a kroužek (1v1) -->
-      <button id="openHookRingBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-emerald-500/30 hover:border-emerald-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-emerald-500/10 flex flex-col justify-between">
+      <button id="openHookRingBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-emerald-500/30 hover:border-emerald-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-emerald-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-500/25 border border-emerald-400/30 flex items-center justify-center text-2xl shrink-0">🪝</span>
@@ -224,7 +316,7 @@
       </button>
 
       <!-- Karta: Lepicí ruce -->
-      <button id="openStickyHandsBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-violet-500/30 hover:border-violet-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-violet-500/10 flex flex-col justify-between">
+      <button id="openStickyHandsBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-violet-500/30 hover:border-violet-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-violet-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500/25 to-fuchsia-500/25 border border-violet-400/30 flex items-center justify-center text-2xl shrink-0">🖐️</span>
@@ -244,7 +336,7 @@
       </button>
 
       <!-- Karta: Hry na zdraví -->
-      <button id="openHealthGamesBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-sky-500/30 hover:border-sky-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-sky-500/10 flex flex-col justify-between">
+      <button id="openHealthGamesBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-sky-500/30 hover:border-sky-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-sky-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 border border-sky-400/30 flex items-center justify-center text-2xl shrink-0">🎲</span>
@@ -264,7 +356,7 @@
       </button>
 
       <!-- Karta: Aktivity -->
-      <button id="openActivityBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-pink-500/30 hover:border-pink-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-pink-500/10 flex flex-col justify-between">
+      <button id="openActivityBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-pink-500/30 hover:border-pink-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-pink-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500/25 to-orange-500/25 border border-pink-400/30 flex items-center justify-center text-2xl shrink-0">🎭</span>
@@ -284,7 +376,7 @@
       </button>
 
       <!-- Karta: Vlaštovky -->
-      <button id="openPaperPlanesBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-teal-500/30 hover:border-teal-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-teal-500/10 flex flex-col justify-between">
+      <button id="openPaperPlanesBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-teal-500/30 hover:border-teal-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-teal-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500/25 to-cyan-500/25 border border-teal-400/30 flex items-center justify-center text-2xl shrink-0">✈️</span>
@@ -304,7 +396,7 @@
       </button>
 
       <!-- Karta: Kent -->
-      <button id="openKentBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-indigo-500/30 hover:border-indigo-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-indigo-500/10 flex flex-col justify-between">
+      <button id="openKentBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-indigo-500/30 hover:border-indigo-400/70 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-indigo-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-purple-500/25 border border-indigo-400/30 flex items-center justify-center text-2xl shrink-0">🃏</span>
@@ -324,7 +416,7 @@
       </button>
 
       <!-- Karta: Tik Tak Bum -->
-      <button id="openTikTakBumBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-red-500/35 hover:border-red-400/75 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-red-500/10 flex flex-col justify-between">
+      <button id="openTikTakBumBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-red-500/35 hover:border-red-400/75 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-red-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500/25 to-orange-500/25 border border-red-400/35 flex items-center justify-center text-2xl shrink-0">💣</span>
@@ -344,7 +436,7 @@
       </button>
 
       <!-- Karta: Prasátka -->
-      <button id="openPrasatkaBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-pink-400/35 hover:border-pink-300/75 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-pink-500/10 flex flex-col justify-between">
+      <button id="openPrasatkaBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-pink-400/35 hover:border-pink-300/75 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-pink-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500/25 to-rose-500/25 border border-pink-400/35 flex items-center justify-center text-2xl shrink-0">🐷</span>
@@ -364,7 +456,7 @@
       </button>
 
       <!-- Karta: 6 sklenic -->
-      <button id="openSixCupsBtn" type="button" class="group glass rounded-3xl p-5 sm:p-6 text-left border border-amber-400/35 hover:border-amber-300/75 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-amber-500/10 flex flex-col justify-between">
+      <button id="openSixCupsBtn" type="button" class="hub-game-card group glass rounded-3xl p-5 text-left border border-amber-400/35 hover:border-amber-300/75 transition-all hover:-translate-y-0.5 active:scale-[0.98] shadow-lg shadow-amber-500/10 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
             <span class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/25 to-yellow-500/25 border border-amber-400/35 flex items-center justify-center text-2xl shrink-0">🥃</span>
@@ -412,9 +504,9 @@
   </div>
 
   <!-- ==================== GRAND OLYMPICS LEADERBOARD SCREEN ==================== -->
-  <div id="leaderboardScreen" class="hidden max-w-5xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="leaderboardScreen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="lbBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -507,7 +599,7 @@
   </div>
 
   <!-- ==================== GRAND SILVESTER CEREMONY SCREEN ==================== -->
-  <div id="ceremonyScreen" class="hidden relative z-40 max-w-4xl mx-auto px-4 py-6 sm:py-10 pb-16 min-h-screen flex flex-col">
+  <div id="ceremonyScreen" class="hidden relative z-40 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-16 min-h-screen flex flex-col">
     <!-- Top bar -->
     <div class="flex items-center justify-between gap-2 mb-6">
       <button id="cerBackToHubBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/15 text-slate-200 text-xs font-bold transition active:scale-95">
@@ -531,9 +623,9 @@
   </div>
 
   <!-- ==================== BEER PONG SCREEN ==================== -->
-  <div id="beerPongScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="beerPongScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="bpBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -585,7 +677,7 @@
       </div>
 
       <!-- Pavouk: Semifinále -> Finále & 3. místo -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
         <div class="space-y-4">
           <div id="bpSemi1Card"></div>
           <div id="bpSemi2Card"></div>
@@ -613,9 +705,9 @@
   </div>
 
   <!-- ==================== HOOK & RING (1v1 PAVOUK) SCREEN ==================== -->
-  <div id="hookRingScreen" class="hidden max-w-5xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="hookRingScreen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="hrBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -661,7 +753,7 @@
       </div>
 
       <!-- Pavouk: Čtvrtfinále -> Semifinále -> Finále & o 3. místo -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
         <div class="space-y-3">
           <div class="text-xs font-black uppercase tracking-wider text-slate-400 px-1">1. kolo • Čtvrtfinále (8 → 4)</div>
           <div id="hrQf1Card"></div>
@@ -698,9 +790,9 @@
   </div>
 
   <!-- ==================== STICKY HANDS (LEPICÍ RUCE) SCREEN ==================== -->
-  <div id="stickyHandsScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="stickyHandsScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="shBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -752,9 +844,9 @@
     </div>
 
     <!-- FÁZE 2 & 3: PRŮBĚH HRY A VÝSLEDKY -->
-    <div id="shGameArea" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div id="shGameArea" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Průběh kola (během hry) -->
         <div id="shActiveRoundBox" class="glass rounded-3xl p-5 border-2 border-violet-400/45 bg-gradient-to-b from-violet-500/15 to-slate-900/75 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -815,9 +907,9 @@
   </div>
 
   <!-- ==================== HEALTH GAMES (HRY NA ZDRAVÍ) SCREEN ==================== -->
-  <div id="healthGamesScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="healthGamesScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="hgBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -841,9 +933,9 @@
       </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3): Výběr kdo dojel do cíle + stupně vítězů -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Box pro klikání, kdo právě dojel -->
         <div id="hgFinishPickerBox" class="glass rounded-3xl p-5 border-2 border-sky-400/45 bg-gradient-to-b from-sky-500/15 to-slate-900/75 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -900,9 +992,9 @@
   </div>
 
   <!-- ==================== ACTIVITY (AKTIVITY) SCREEN ==================== -->
-  <div id="activityScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="activityScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="actBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -939,9 +1031,9 @@
     </div>
 
     <!-- Herní oblast po rozlosování -->
-    <div id="actGameArea" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div id="actGameArea" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Výběr pořadí dojetí do cíle -->
         <div id="actFinishPickerBox" class="glass rounded-3xl p-5 border-2 border-pink-400/45 bg-gradient-to-b from-pink-500/15 to-slate-900/75 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1003,9 +1095,9 @@
   </div>
 
   <!-- ==================== PAPER PLANES (VLAŠTOVKY) SCREEN ==================== -->
-  <div id="paperPlanesScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="paperPlanesScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="ppBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -1014,7 +1106,7 @@
           <h1 class="text-base sm:text-lg font-black bg-gradient-to-r from-teal-300 via-cyan-300 to-sky-400 bg-clip-text text-transparent leading-tight">
             ✈️ VLAŠTOVKY • HOD DO DÁLKY
           </h1>
-          <p class="text-[11px] text-slate-400">Za cílovou čarou: +10 b. všichni stejně • Před čarou: méně bodů podle pořadí</p>
+          <p id="ppHeaderScoringSub" class="text-[11px] text-slate-400">Za cílovou čarou: +10 b. všichni stejně • Před čarou: méně bodů podle pořadí</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -1024,9 +1116,9 @@
       </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- KROK 1 V KOLE: KDO PŘELETĚL CÍLOVOU ČÁRU -->
         <div id="ppCrossStepBox" class="glass rounded-3xl p-5 border-2 border-teal-400/45 bg-gradient-to-b from-teal-500/15 to-slate-900/75 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1146,9 +1238,9 @@
   </div>
 
   <!-- ==================== KENT (KARETNÍ HRA VE DVOJICÍCH) SCREEN ==================== -->
-  <div id="kentScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="kentScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="kentBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -1183,9 +1275,9 @@
     </div>
 
     <!-- Herní oblast po rozlosování -->
-    <div id="kentGameArea" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div id="kentGameArea" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Výběr vítěze kola -->
         <div id="kentActiveBox" class="glass rounded-3xl p-5 border-2 border-indigo-400/45 bg-gradient-to-b from-indigo-500/15 to-slate-900/75 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1250,8 +1342,8 @@
   </div>
 
   <!-- ==================== TIK TAK BUM (ČASOVANÁ BOMBA) SCREEN ==================== -->
-  <div id="tikTakBumScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+  <div id="tikTakBumScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="ttbBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -1275,9 +1367,9 @@
       </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Volitelný digitální časovač bomby -->
         <div id="ttbTimerBox" class="glass rounded-3xl p-5 border border-orange-400/35 bg-gradient-to-r from-red-500/10 via-slate-900/80 to-orange-500/10 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -1339,8 +1431,8 @@
   </div>
 
   <!-- ==================== PRASÁTKA (DVĚ KOSTKY – ZASTAVENÍ = −OB) SCREEN ==================== -->
-  <div id="prasatkaScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+  <div id="prasatkaScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="prBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -1364,9 +1456,9 @@
       </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Volitelný rychlý hod 2 kostkami -->
         <div class="glass rounded-3xl p-5 border border-pink-400/35 bg-gradient-to-r from-pink-500/10 via-slate-900/80 to-fuchsia-500/10 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -1426,8 +1518,8 @@
   </div>
 
   <!-- ==================== 6 SKLENIC (1 KOSTKA – DOLÍT / VYPÍT) SCREEN ==================== -->
-  <div id="sixCupsScreen" class="hidden max-w-4xl mx-auto px-4 py-5 sm:py-8 pb-14">
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+  <div id="sixCupsScreen" class="hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="scBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -1451,9 +1543,9 @@
       </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Banner kdo je na řadě + hod digitální kostkou -->
         <div class="glass rounded-3xl p-5 border-2 border-amber-400/45 bg-gradient-to-r from-amber-500/15 via-slate-900/80 to-orange-500/10 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1515,9 +1607,9 @@
   </div>
 
   <!-- ==================== ALKOHOLOVÁ RULETA SCREEN ==================== -->
-  <div id="rouletteScreen" class="hidden max-w-5xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="rouletteScreen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Top Bar -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3">
         <button id="arBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95">
           ⬅️ Olympiáda
@@ -1539,9 +1631,9 @@
       </div>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý / hlavní sloupec (2/3) -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- Stavový banner (Výběr čísel / Roztočení rulety) -->
         <div id="arStatusBanner" class="glass rounded-3xl p-5 border-2 border-rose-500/40 bg-gradient-to-b from-rose-500/15 to-slate-900/75">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1575,7 +1667,7 @@
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 border border-slate-500 inline-block"></span> Černý panák</span>
             </div>
           </div>
-          <div id="arNumbersGrid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+          <div id="arNumbersGrid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-7 gap-2.5"></div>
         </div>
 
         <!-- Přehled aktuálních tipů hráčů -->
@@ -1605,9 +1697,9 @@
   </div>
 
   <!-- ==================== GET WET (UNIFIED SCREEN) ==================== -->
-  <div id="getWetScreen" class="hidden max-w-5xl mx-auto px-4 py-5 sm:py-8 pb-14">
+  <div id="getWetScreen" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-16 pb-14">
     <!-- Jednotná horní lišta stejně jako u ostatních her -->
-    <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+    <header class="glass sticky top-14 z-20 rounded-2xl px-4 sm:px-5 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 shadow-lg shadow-black/30">
       <div class="flex items-center gap-3 min-w-0">
         <button id="gwBackToHubBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition active:scale-95 shrink-0">
           ⬅️ Olympiáda
@@ -1616,7 +1708,7 @@
           <h1 id="secretLogoGame" class="select-none cursor-default text-base sm:text-lg font-black bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent leading-tight truncate">
             💦 GET WET • PÁRTY KARTY
           </h1>
-          <p class="text-[11px] text-slate-400">Kvíz/Úkol +2 b. • Pravidlo +1 b. • Chyba = Panák nebo Rozprašovač (0–10)</p>
+          <p id="gwHeaderScoringSub" class="text-[11px] text-slate-400">Kvíz +2 b. • Úkol +2 b. • Pravidlo +1 b. • Chyba = Trest</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-1.5">
@@ -1654,11 +1746,11 @@
 
         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center text-[11px]">
           <div class="rounded-xl p-2 bg-emerald-500/10 border border-emerald-500/25">
-            <div class="font-black text-emerald-300">+2 body</div>
+            <div id="gwSetupQuizPts" class="font-black text-emerald-300">+2 body</div>
             <div class="text-slate-400">Kvíz / Úkol</div>
           </div>
           <div class="rounded-xl p-2 bg-cyan-500/10 border border-cyan-500/25">
-            <div class="font-black text-cyan-300">+1 bod</div>
+            <div id="gwSetupRulePts" class="font-black text-cyan-300">+1 bod</div>
             <div class="text-slate-400">Pravidlo OK</div>
           </div>
           <div class="rounded-xl p-2 bg-rose-500/10 border border-rose-500/25">
@@ -1713,9 +1805,9 @@
     </div>
 
     <!-- FÁZE 2 & 3: HERNÍ PLOCHA (2 SLOUPCE STEJNĚ JAKO OSTATNÍ HRY) -->
-    <div id="gwGameArea" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+    <div id="gwGameArea" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5 items-start">
       <!-- Levý sloupec (2/3): Aktivní pravidla, banner, karta / stupně vítězů -->
-      <div class="lg:col-span-2 space-y-4">
+      <div class="md:col-span-2 space-y-4">
         <!-- ACTIVE RULES BAR -->
         <div id="activeRulesBar" class="hidden glass rounded-2xl p-2.5 border border-emerald-500/30">
           <div class="flex items-center justify-between mb-1.5 px-1">
@@ -1829,8 +1921,8 @@
   </div>
 
   <!-- ==================== RANDOM DISCIPLINE MODAL ==================== -->
-  <div id="randomGameModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass rounded-3xl max-w-md w-full p-6 border-2 border-fuchsia-400/45 text-center shadow-2xl space-y-4 card-enter">
+  <div id="randomGameModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <div class="glass rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-fuchsia-400/45 text-center shadow-2xl space-y-4 card-enter">
       <div class="text-xs font-extrabold uppercase tracking-widest text-fuchsia-300">🎲 Losování další disciplíny</div>
       <div id="rgIcon" class="w-20 h-20 mx-auto rounded-3xl bg-fuchsia-500/20 border border-fuchsia-400/45 flex items-center justify-center text-5xl">🎲</div>
       <div>
@@ -1855,8 +1947,8 @@
   </div>
 
   <!-- ==================== MASTER RESET MODAL ==================== -->
-  <div id="masterResetModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass rounded-3xl max-w-md w-full p-6 border-2 border-rose-500/45 text-center shadow-2xl space-y-4 card-enter">
+  <div id="masterResetModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <div class="glass rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-rose-500/45 text-center shadow-2xl space-y-4 card-enter">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/20 border border-rose-400/45 flex items-center justify-center text-4xl">🗑️</div>
       <div>
         <h3 class="text-xl sm:text-2xl font-black text-white">Resetovat celou olympiádu?</h3>
@@ -1882,8 +1974,8 @@
   </div>
 
   <!-- ==================== PUNISHMENT MODAL ==================== -->
-  <div id="punishmentModal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass rounded-3xl max-w-md w-full p-6 border border-white/15 text-center shadow-2xl relative overflow-hidden">
+  <div id="punishmentModal" class="hidden fixed inset-0 z-40 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <div class="glass rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-white/15 text-center shadow-2xl relative overflow-hidden">
       <div class="text-xs font-extrabold uppercase tracking-widest text-rose-400 mb-1">Vyhodnocení trestu</div>
       <div id="punishPlayerLabel" class="text-lg font-bold text-slate-300 mb-5">Pro: Hráč 1</div>
 
@@ -1940,7 +2032,7 @@
       <div class="flex items-center gap-2.5">
         <span class="text-lg">🔒</span>
         <div>
-          <h2 class="text-base sm:text-lg font-black text-white leading-tight">Tajný editor karet</h2>
+          <h2 class="text-base sm:text-lg font-black text-white leading-tight">Tajný editor • Karty &amp; Body her</h2>
           <p id="editorStatsText" class="text-[11px] text-slate-400">Automaticky ukládáno do prohlížeče</p>
         </div>
       </div>
@@ -1967,6 +2059,23 @@
       </div>
     </div>
 
+    <!-- Přepínač sekcí tajného editoru (Karty / Bodování her / Ruční bonusy) -->
+    <div class="border-b border-white/10 bg-slate-950/90 px-4 py-2.5">
+      <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2">
+        <button id="editorTabCardsBtn" type="button" class="py-2.5 px-3 rounded-xl bg-cyan-500/25 border border-cyan-400 text-cyan-100 text-xs sm:text-sm font-black transition active:scale-[0.98]">
+          🃏 Karty (Get Wet)
+        </button>
+        <button id="editorTabScoringBtn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 text-xs sm:text-sm font-black transition active:scale-[0.98]">
+          ⚙️ Bodování her
+        </button>
+        <button id="editorTabGamesBtn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 text-xs sm:text-sm font-black transition active:scale-[0.98]">
+          🏅 Ruční bonusy
+        </button>
+      </div>
+    </div>
+
+    <!-- ZÁLOŽKA 1: KARTY -->
+    <div id="editorCardsSection" class="flex-1 flex flex-col min-h-0">
     <!-- JSON File Auto-Save Panel -->
     <div id="fsPanel" class="border-b border-white/10 bg-slate-900/80 px-4 py-3">
       <div class="max-w-4xl mx-auto flex flex-col gap-2.5">
@@ -1992,6 +2101,12 @@
             </button>
             <button id="fsDisconnectBtn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-300 text-xs font-bold transition active:scale-95">
               🔌 Odpojit soubor
+            </button>
+            <button id="fsFallbackSaveBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition active:scale-95 shadow-md shadow-emerald-500/20">
+              💾 Uložit karty do JSON
+            </button>
+            <button id="fsFallbackLoadBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition active:scale-95">
+              📂 Načíst karty z JSON
             </button>
           </div>
         </div>
@@ -2030,6 +2145,49 @@
 
     <!-- Editor Card List -->
     <div id="editorListContainer" class="flex-1 overflow-y-auto p-4 space-y-2 max-w-4xl w-full mx-auto"></div>
+    </div>
+
+    <!-- ZÁLOŽKA 2: NASTAVENÍ BODOVÁNÍ HER (OTÁZKY, ÚKOLY, 1.–8. MÍSTO, TRESTY) -->
+    <div id="editorScoringSection" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="max-w-4xl mx-auto space-y-4 pb-8">
+        <div class="rounded-2xl p-4 bg-fuchsia-500/10 border border-fuchsia-400/35 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-fuchsia-200">⚙️ Nastavení bodování jednotlivých her</h3>
+            <p class="text-xs text-slate-300 mt-0.5">Uprav si, kolik bodů se dává za otázku, úkol, trefu, výbuch nebo za 1.–8. místo. Podporuje i desetinná čísla (např. <strong>0.5</strong> nebo <strong>1.5</strong>).</p>
+          </div>
+          <button id="editorResetAllScoringBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-black transition active:scale-95">
+            ↺ Výchozí bodování všech her
+          </button>
+        </div>
+
+        <!-- Výběr hry -->
+        <div id="editorScoringPicker" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+
+        <!-- Detail bodování vybrané hry -->
+        <div id="editorScoringDetailBox" class="glass rounded-3xl p-4 sm:p-5 border border-white/15 space-y-5"></div>
+      </div>
+    </div>
+
+    <!-- ZÁLOŽKA 3: RUČNÍ BONUSY HRÁČŮ -->
+    <div id="editorGamesSection" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="max-w-4xl mx-auto space-y-4 pb-8">
+        <div class="rounded-2xl p-4 bg-amber-500/10 border border-amber-400/35 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-amber-200">🏆 Úprava bodů v konkrétních hrách</h3>
+            <p class="text-xs text-slate-300 mt-0.5">Vyber disciplínu a přidej nebo uber libovolnému hráči olympijské body (OB) navíc – např. za extra úkoly v dané hře. Změny se ihned propíšou do celkového žebříčku i vyhlášení.</p>
+          </div>
+          <button id="editorResetAllGameAdjBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-200 text-xs font-black transition active:scale-95">
+            ↺ Vynulovat všechny úpravy her
+          </button>
+        </div>
+
+        <!-- Výběr disciplíny -->
+        <div id="editorGamesPicker" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+
+        <!-- Detail vybrané disciplíny -->
+        <div id="editorGameDetailBox" class="glass rounded-3xl p-4 sm:p-5 border border-white/15 space-y-4"></div>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== CARD CREATE / EDIT FORM MODAL ==================== -->
@@ -2108,6 +2266,36 @@
       <div class="flex gap-2.5 pt-2">
         <button id="cfCancelBtn" type="button" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 transition">Zrušit</button>
         <button type="submit" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-fuchsia-500 text-white text-sm font-black transition hover:brightness-110">💾 Uložit kartu</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ==================== SECRET EDITOR PASSWORD MODAL ==================== -->
+  <div id="secretPasswordModal" class="hidden fixed inset-0 z-[55] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+    <form id="secretPasswordForm" class="glass rounded-3xl max-w-sm w-full p-6 sm:p-7 border border-white/15 shadow-2xl space-y-4 card-enter">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-9 h-9 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/40 flex items-center justify-center text-lg">🔒</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white leading-tight">Tajný přístup</h3>
+            <p class="text-[11px] text-slate-400">Zadej heslo pro otevření editoru karet</p>
+          </div>
+        </div>
+        <button id="secretPwdCloseBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold transition">✕</button>
+      </div>
+
+      <div class="relative">
+        <input id="secretPasswordInput" type="password" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Zadej heslo..." class="w-full pl-4 pr-12 py-3.5 rounded-2xl bg-slate-950/90 border border-white/15 text-base font-semibold text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-400" />
+        <button id="secretPwdToggleEye" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm flex items-center justify-center transition" title="Zobrazit/skrýt heslo">👁️</button>
+      </div>
+
+      <div id="secretPasswordError" class="hidden text-xs font-bold text-rose-300 bg-rose-500/15 border border-rose-500/35 rounded-xl px-3 py-2 text-center">
+        ❌ Nesprávné heslo!
+      </div>
+
+      <div class="flex gap-2.5 pt-1">
+        <button id="secretPwdCancelBtn" type="button" class="flex-1 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 transition active:scale-95">Zrušit</button>
+        <button type="submit" class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white text-sm font-black hover:brightness-110 transition active:scale-95 shadow-lg shadow-fuchsia-500/25">🔓 Odemknout</button>
       </div>
     </form>
   </div>
@@ -2778,6 +2966,110 @@
     // =========================================================================
     // 5. POMOCNÉ FUNKCE (SKLOŇOVÁNÍ, TOAST, ESCAPE)
     // =========================================================================
+    // =========================================================================
+    // 4C. KONFIGURACE BODOVÁNÍ HER (UPRAVITELNÁ V TAJNÉM EDITORU, I DESETINNÁ ČÍSLA)
+    // =========================================================================
+    const SCORING_CONFIG_KEY = 'silvestr_scoring_config_v1';
+
+    function roundPts(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 0;
+      return Math.round(n * 100) / 100;
+    }
+
+    function fmtPts(val) {
+      const r = roundPts(val);
+      return Number.isInteger(r) ? String(r) : String(r).replace('.', ',');
+    }
+
+    function getDefaultScoringConfig() {
+      return {
+        gw: { quiz: 2, task: 2, rule: 1 },
+        pp: { cross: 10, rank: [8, 7, 6, 5, 4, 3, 2, 1] },
+        sh: { catchPts: 1 },
+        ar: { hitPts: 1 },
+        kent: { winPts: 1 },
+        ob: {
+          getwet:      [15, 12, 10, 8, 6, 4, 2, 1],
+          beerpong:    [15, 10, 6, 3],
+          roulette:    [7, 5, 4, 3, 2, 1, 1, 0],
+          hookring:    [10, 8, 6, 4, 2],
+          stickyhands: [7, 5, 4, 3, 2, 1, 1, 0],
+          healthgames: [15, 12, 10, 8, 6, 4, 2, 1],
+          activity:    [15, 10, 6, 3],
+          paperplanes: [10, 8, 6, 5, 4, 3, 2, 1],
+          kent:        [10, 7, 4, 2]
+        }
+      };
+    }
+
+    function sanitizeScoringConfig(raw) {
+      const def = getDefaultScoringConfig();
+      if (!raw || typeof raw !== 'object') return def;
+      const cfg = getDefaultScoringConfig();
+      if (raw.gw && typeof raw.gw === 'object') {
+        if (Number.isFinite(Number(raw.gw.quiz))) cfg.gw.quiz = roundPts(raw.gw.quiz);
+        if (Number.isFinite(Number(raw.gw.task))) cfg.gw.task = roundPts(raw.gw.task);
+        if (Number.isFinite(Number(raw.gw.rule))) cfg.gw.rule = roundPts(raw.gw.rule);
+      }
+      if (raw.pp && typeof raw.pp === 'object') {
+        if (Number.isFinite(Number(raw.pp.cross))) cfg.pp.cross = roundPts(raw.pp.cross);
+        if (Array.isArray(raw.pp.rank) && raw.pp.rank.length === 8) {
+          cfg.pp.rank = raw.pp.rank.map((v, i) => Number.isFinite(Number(v)) ? roundPts(v) : def.pp.rank[i]);
+        }
+      }
+      if (raw.sh && Number.isFinite(Number(raw.sh.catchPts))) cfg.sh.catchPts = roundPts(raw.sh.catchPts);
+      if (raw.ar && Number.isFinite(Number(raw.ar.hitPts))) cfg.ar.hitPts = roundPts(raw.ar.hitPts);
+      if (raw.kent && Number.isFinite(Number(raw.kent.winPts))) cfg.kent.winPts = roundPts(raw.kent.winPts);
+      if (raw.ob && typeof raw.ob === 'object') {
+        Object.keys(def.ob).forEach(k => {
+          if (Array.isArray(raw.ob[k]) && raw.ob[k].length === def.ob[k].length) {
+            cfg.ob[k] = raw.ob[k].map((v, i) => Number.isFinite(Number(v)) ? roundPts(v) : def.ob[k][i]);
+          }
+        });
+      }
+      return cfg;
+    }
+
+    function loadScoringConfig() {
+      try {
+        const raw = localStorage.getItem(SCORING_CONFIG_KEY);
+        if (raw) return sanitizeScoringConfig(JSON.parse(raw));
+      } catch (e) {}
+      return getDefaultScoringConfig();
+    }
+
+    let scoringConfig = loadScoringConfig();
+
+    function saveScoringConfig() {
+      try {
+        localStorage.setItem(SCORING_CONFIG_KEY, JSON.stringify(scoringConfig));
+      } catch (e) {}
+    }
+
+    function getObScale(discId) {
+      const def = getDefaultScoringConfig().ob[discId];
+      if (scoringConfig && scoringConfig.ob && Array.isArray(scoringConfig.ob[discId])) {
+        return scoringConfig.ob[discId];
+      }
+      return def || [];
+    }
+
+    function syncScoringLabelsUI() {
+      const gwHeaderSub = document.getElementById('gwHeaderScoringSub');
+      if (gwHeaderSub) {
+        gwHeaderSub.textContent = `Kvíz +${fmtPts(scoringConfig.gw.quiz)} b. • Úkol +${fmtPts(scoringConfig.gw.task)} b. • Pravidlo +${fmtPts(scoringConfig.gw.rule)} b. • Chyba = Trest`;
+      }
+      const gwSetupQuiz = document.getElementById('gwSetupQuizPts');
+      const gwSetupRule = document.getElementById('gwSetupRulePts');
+      if (gwSetupQuiz) gwSetupQuiz.textContent = `+${fmtPts(scoringConfig.gw.quiz)} / +${fmtPts(scoringConfig.gw.task)} b.`;
+      if (gwSetupRule) gwSetupRule.textContent = `+${fmtPts(scoringConfig.gw.rule)} b.`;
+      const ppSub = document.getElementById('ppHeaderScoringSub');
+      if (ppSub) {
+        ppSub.textContent = `Za cílovou čarou: +${fmtPts(scoringConfig.pp.cross)} b. všichni stejně • Před čarou: podle pořadí`;
+      }
+    }
+
     function formatTurns(n) {
       if (n === 1) return '1 otáčku';
       if (n >= 2 && n <= 4) return `${n} otáčky`;
@@ -2959,7 +3251,7 @@
 
     function recordGwTurn(outcomeText, badgeClass, pointsDelta = 0, isCorrect = false) {
       const p = state.players[state.currentPlayerIndex];
-      if (pointsDelta) p.points += pointsDelta;
+      if (pointsDelta) p.points = roundPts(p.points + pointsDelta);
       if (isCorrect) p.correct++;
       gwSession.turnsCompleted++;
       gwSession.history.unshift({
@@ -3000,7 +3292,7 @@
     function updatePlayerBanner() {
       const p = state.players[state.currentPlayerIndex];
       document.getElementById('currentPlayerName').textContent = p.name;
-      document.getElementById('cpPoints').textContent = p.points;
+      document.getElementById('cpPoints').textContent = fmtPts(p.points);
       document.getElementById('cpCorrect').textContent = p.correct;
       document.getElementById('cpPunishments').textContent = p.shots + p.sprays;
       document.getElementById('deckCounter').textContent = `${state.cardIndex + 1} / ${state.deck.length}`;
@@ -3045,7 +3337,7 @@
               <div class="text-[10px] text-slate-400">✅ ${p.correct} • 🥃 ${p.shots} • 💦 ${p.sprays}</div>
             </div>
           </div>
-          <span class="px-2.5 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-200 text-xs font-black shrink-0">${p.points} b.</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-200 text-xs font-black shrink-0">${fmtPts(p.points)} b.</span>
         </div>
       `).join('');
 
@@ -3185,10 +3477,11 @@
         const okBtn = document.createElement('button');
         okBtn.type = 'button';
         okBtn.className = 'py-4 rounded-2xl font-black text-base bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 transition active:scale-95';
-        okBtn.textContent = '✅ Splnil/a (+2 b.)';
+        const taskPts = scoringConfig.gw.task;
+        okBtn.textContent = `✅ Splnil/a (+${fmtPts(taskPts)} b.)`;
         okBtn.addEventListener('click', () => {
           soundCorrect();
-          recordGwTurn('✅ Úkol (+2 b.)', 'text-emerald-300', 2, true);
+          recordGwTurn(`✅ Úkol (+${fmtPts(taskPts)} b.)`, 'text-emerald-300', taskPts, true);
           nextTurn();
         });
 
@@ -3251,10 +3544,11 @@
         const nextBtn = document.createElement('button');
         nextBtn.type = 'button';
         nextBtn.className = 'py-3.5 rounded-2xl font-black text-sm bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/45 text-cyan-200 transition active:scale-95';
-        nextBtn.textContent = '✅ OK (+1 b.) ➡️';
+        const rulePts = scoringConfig.gw.rule;
+        nextBtn.textContent = `✅ OK (+${fmtPts(rulePts)} b.) ➡️`;
         nextBtn.addEventListener('click', () => {
           soundCorrect();
-          recordGwTurn('📜 Pravidlo (+1 b.)', 'text-cyan-300', 1, false);
+          recordGwTurn(`📜 Pravidlo (+${fmtPts(rulePts)} b.)`, 'text-cyan-300', rulePts, false);
           nextTurn();
         });
 
@@ -3304,13 +3598,14 @@
       postActionArea.classList.remove('hidden');
 
       if (isCorrect) {
+        const quizPts = scoringConfig.gw.quiz;
         soundCorrect();
-        recordGwTurn('✅ Správně (+2 b.)', 'text-emerald-300', 2, true);
+        recordGwTurn(`✅ Správně (+${fmtPts(quizPts)} b.)`, 'text-emerald-300', quizPts, true);
         updatePlayerBanner();
         cardBox.classList.add('pulse-correct');
         feedbackBox.className = 'mt-5 rounded-2xl p-4 border bg-emerald-500/15 border-emerald-500/40 text-sm';
         feedbackTitle.className = 'font-black text-base mb-1 text-emerald-300';
-        feedbackTitle.textContent = '✅ Správně! +2 body a jsi v bezpečí.';
+        feedbackTitle.textContent = `✅ Správně! +${fmtPts(quizPts)} b. a jsi v bezpečí.`;
         feedbackText.textContent = card.exp || `Správná odpověď je opravdu ${card.ans}.`;
 
         const nextBtn = document.createElement('button');
@@ -3608,7 +3903,7 @@
               semi2Winner: parsed.semi2Winner ?? null,
               finalWinner: parsed.finalWinner ?? null,
               thirdWinner: parsed.thirdWinner ?? null,
-              betStake: [1, 2, 3].includes(Number(parsed.betStake)) ? Number(parsed.betStake) : 1,
+              betStake: Number(parsed.betStake) > 0 ? roundPts(parsed.betStake) : 1,
               bets: {
                 semi1: rawBets.semi1 && typeof rawBets.semi1 === 'object' ? rawBets.semi1 : {},
                 semi2: rawBets.semi2 && typeof rawBets.semi2 === 'object' ? rawBets.semi2 : {},
@@ -3916,17 +4211,17 @@
         document.getElementById('bpPodiumList').innerHTML = `
           <div class="rounded-2xl p-3.5 border bg-amber-500/20 border-amber-400/60">
             <div class="text-2xl mb-1">🥇</div>
-            <div class="text-[11px] font-extrabold uppercase text-amber-300">1. místo (+15 OB)</div>
+            <div class="text-[11px] font-extrabold uppercase text-amber-300">1. místo (+${fmtPts(getObScale('beerpong')[0])} OB)</div>
             <div class="text-sm font-black text-white mt-0.5">${escapeHtml(first.members[0])} &amp; ${escapeHtml(first.members[1])}</div>
           </div>
           <div class="rounded-2xl p-3.5 border bg-slate-300/15 border-slate-300/40">
             <div class="text-2xl mb-1">🥈</div>
-            <div class="text-[11px] font-extrabold uppercase text-slate-300">2. místo (+10 OB)</div>
+            <div class="text-[11px] font-extrabold uppercase text-slate-300">2. místo (+${fmtPts(getObScale('beerpong')[1])} OB)</div>
             <div class="text-sm font-black text-white mt-0.5">${escapeHtml(second.members[0])} &amp; ${escapeHtml(second.members[1])}</div>
           </div>
           <div class="rounded-2xl p-3.5 border bg-orange-500/15 border-orange-400/40">
             <div class="text-2xl mb-1">🥉</div>
-            <div class="text-[11px] font-extrabold uppercase text-orange-300">3. místo (+6 OB)</div>
+            <div class="text-[11px] font-extrabold uppercase text-orange-300">3. místo (+${fmtPts(getObScale('beerpong')[2])} OB)</div>
             <div class="text-sm font-black text-white mt-0.5">${third ? `${escapeHtml(third.members[0])} &amp; ${escapeHtml(third.members[1])}` : 'Dohrajte zápas o 3. místo'}</div>
           </div>
         `;
@@ -4064,7 +4359,7 @@
       } else if (arState.phase === 'spin') {
         const hit = arState.pickHistory.find(p => p.num === num);
         if (hit) {
-          arState.scores[hit.playerIdx]++;
+          arState.scores[hit.playerIdx] = roundPts((arState.scores[hit.playerIdx] || 0) + scoringConfig.ar.hitPts);
           saveArScores();
           soundPunish(false);
           arState.lastResult = {
@@ -4077,7 +4372,7 @@
             round: arState.roundNum,
             num,
             color: shot.color,
-            text: `${players[hit.playerIdx]} (+1 b. • panák!)`
+            text: `${players[hit.playerIdx]} (+${fmtPts(scoringConfig.ar.hitPts)} b. • panák!)`
           });
         } else {
           soundWrong();
@@ -4143,7 +4438,7 @@
             <div class="text-4xl mb-1">🥃🎉</div>
             <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Přesná trefa • Číslo ${res.num}</div>
             <div class="text-2xl sm:text-3xl font-black text-white mt-1">${escapeHtml(res.winnerName)} KOPE PANÁKA!</div>
-            <div class="text-sm font-bold text-emerald-300 mt-1">+1 bod připsán do tabulky</div>
+            <div class="text-sm font-bold text-emerald-300 mt-1">+${fmtPts(scoringConfig.ar.hitPts)} b. připsáno do tabulky</div>
           `;
         } else {
           resultContent.innerHTML = `
@@ -4310,7 +4605,7 @@
               sf: Array.isArray(parsed.sf) && parsed.sf.length === 2 ? parsed.sf : [null, null],
               finalWinner: parsed.finalWinner ?? null,
               thirdWinner: parsed.thirdWinner ?? null,
-              betStake: [1, 2, 3].includes(Number(parsed.betStake)) ? Number(parsed.betStake) : 1,
+              betStake: Number(parsed.betStake) > 0 ? roundPts(parsed.betStake) : 1,
               bets
             };
           }
@@ -4614,17 +4909,17 @@
         document.getElementById('hrPodiumList').innerHTML = `
           <div class="rounded-2xl p-3.5 border bg-amber-500/20 border-amber-400/60">
             <div class="text-2xl mb-1">🥇</div>
-            <div class="text-[11px] font-extrabold uppercase text-amber-300">1. místo (+10 OB)</div>
+            <div class="text-[11px] font-extrabold uppercase text-amber-300">1. místo (+${fmtPts(getObScale('hookring')[0])} OB)</div>
             <div class="text-base font-black text-white mt-0.5">${escapeHtml(hrState.finalWinner)}</div>
           </div>
           <div class="rounded-2xl p-3.5 border bg-slate-300/15 border-slate-300/40">
             <div class="text-2xl mb-1">🥈</div>
-            <div class="text-[11px] font-extrabold uppercase text-slate-300">2. místo (+8 OB)</div>
+            <div class="text-[11px] font-extrabold uppercase text-slate-300">2. místo (+${fmtPts(getObScale('hookring')[1])} OB)</div>
             <div class="text-base font-black text-white mt-0.5">${escapeHtml(second)}</div>
           </div>
           <div class="rounded-2xl p-3.5 border bg-orange-500/15 border-orange-400/40">
             <div class="text-2xl mb-1">🥉</div>
-            <div class="text-[11px] font-extrabold uppercase text-orange-300">3. místo (+6 OB)</div>
+            <div class="text-[11px] font-extrabold uppercase text-orange-300">3. místo (+${fmtPts(getObScale('hookring')[2])} OB)</div>
             <div class="text-base font-black text-white mt-0.5">${hrState.thirdWinner ? escapeHtml(hrState.thirdWinner) : 'Dohrajte o 3. místo'}</div>
           </div>
         `;
@@ -4738,7 +5033,7 @@
       const played = shState.history.length;
       const isFinished = played >= shState.totalRounds;
       const counts = [0, 0, 0, 0, 0, 0, 0, 0];
-      shState.history.forEach(idx => { if (counts[idx] !== undefined) counts[idx]++; });
+      shState.history.forEach(idx => { if (counts[idx] !== undefined) counts[idx] = roundPts(counts[idx] + scoringConfig.sh.catchPts); });
 
       document.getElementById('shActiveRoundBox').classList.toggle('hidden', isFinished);
       document.getElementById('shPodiumBox').classList.toggle('hidden', !isFinished);
@@ -5256,8 +5551,7 @@
     // 11G. VLAŠTOVKY (HOD DO DÁLKY • CÍLOVÁ ČÁRA • VÍCE KOL S ÚPRAVOU)
     // =========================================================================
     const PP_STORAGE_KEY = 'silvestr_vlastovky_v1';
-    const PP_CROSS_POINTS = 10;
-    const PP_RANK_POINTS = [8, 7, 6, 5, 4, 3, 2, 1];
+    // Vlaštovky používají dynamické scoringConfig.pp.cross a scoringConfig.pp.rank
 
     function loadPpState() {
       try {
@@ -5309,11 +5603,11 @@
       const beforeOrder = ppState.currentBeforeOrder.slice();
 
       crossed.forEach(idx => {
-        pointsByPlayer[idx] = PP_CROSS_POINTS;
+        pointsByPlayer[idx] = scoringConfig.pp.cross;
       });
       beforeOrder.forEach((idx, posBefore) => {
         const overallIdx = crossed.length + posBefore;
-        pointsByPlayer[idx] = PP_RANK_POINTS[overallIdx] ?? 1;
+        pointsByPlayer[idx] = scoringConfig.pp.rank[overallIdx] ?? 1;
       });
 
       ppState.rounds.push({
@@ -5359,7 +5653,7 @@
             <span class="text-sm sm:text-base font-black truncate max-w-full">${escapeHtml(pName)}</span>
             <span class="px-2 py-0.5 rounded-lg text-[11px] font-bold ${
               isCrossed ? 'bg-teal-400 text-slate-950' : 'bg-white/5 text-slate-400'
-            }">${isCrossed ? `🏁 Za čarou (+${PP_CROSS_POINTS} b.)` : 'Před čarou'}</span>
+            }">${isCrossed ? `🏁 Za čarou (+${scoringConfig.pp.cross} b.)` : 'Před čarou'}</span>
           `;
           btn.addEventListener('click', () => {
             if (crossedSet.has(idx)) {
@@ -5375,7 +5669,7 @@
         });
 
         const count = ppState.currentCrossed.length;
-        document.getElementById('ppCrossSelectedInfo').textContent = `Za čarou: ${count} z 8 hráčů (+${PP_CROSS_POINTS} b. každý)`;
+        document.getElementById('ppCrossSelectedInfo').textContent = `Za čarou: ${count} z 8 hráčů (+${scoringConfig.pp.cross} b. každý)`;
         document.getElementById('ppConfirmCrossBtn').textContent = count === 8
           ? '🏁 Všichni přeletěli • Uzavřít kolo'
           : 'Pokračovat na pořadí před čarou ➡️';
@@ -5386,7 +5680,7 @@
         const needCount = 8 - crossedCount;
         const doneCount = ppState.currentBeforeOrder.length;
         const nextOverallPos = crossedCount + doneCount + 1;
-        const nextPts = PP_RANK_POINTS[crossedCount + doneCount] ?? 1;
+        const nextPts = scoringConfig.pp.rank[crossedCount + doneCount] ?? 1;
 
         document.getElementById('ppRankBadge').textContent = `Kolo ${currentRoundNo} • Další: ${nextOverallPos}. místo (+${nextPts} b.)`;
         document.getElementById('ppRankHint').textContent =
@@ -5423,11 +5717,11 @@
         const preview = document.getElementById('ppRankPreviewList');
         const chips = [];
         ppState.currentCrossed.forEach(idx => {
-          chips.push(`<span class="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-bold">🏁 ${escapeHtml(players[idx])} (+${PP_CROSS_POINTS} b.)</span>`);
+          chips.push(`<span class="px-2.5 py-1 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-200 text-xs font-bold">🏁 ${escapeHtml(players[idx])} (+${scoringConfig.pp.cross} b.)</span>`);
         });
         ppState.currentBeforeOrder.forEach((idx, pos) => {
           const rank = crossedCount + pos + 1;
-          const pts = PP_RANK_POINTS[crossedCount + pos] ?? 1;
+          const pts = scoringConfig.pp.rank[crossedCount + pos] ?? 1;
           chips.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-white/10 text-slate-200 text-xs font-bold">#${rank} ${escapeHtml(players[idx])} (+${pts} b.)</span>`);
         });
         preview.innerHTML = chips.length ? chips.join('') : '<span class="text-xs text-slate-500 italic">Zatím nikdo nezařazen.</span>';
@@ -5507,7 +5801,7 @@
                 <span class="font-black text-teal-300">Kolo ${r.roundNo}</span>
                 <span class="text-[10px] text-slate-400">🏁 Za čarou: ${(r.crossed || []).length}</span>
               </div>
-              ${crossedNames ? `<div class="text-[11px] text-slate-200">🏁 +${PP_CROSS_POINTS} b.: ${escapeHtml(crossedNames)}</div>` : '<div class="text-[11px] text-slate-500">Nikdo nepřeletěl cílovou čáru</div>'}
+              ${crossedNames ? `<div class="text-[11px] text-slate-200">🏁 +${scoringConfig.pp.cross} b.: ${escapeHtml(crossedNames)}</div>` : '<div class="text-[11px] text-slate-500">Nikdo nepřeletěl cílovou čáru</div>'}
               ${bestBefore ? `<div class="text-[11px] text-slate-400">Nejlepší před čarou: ${escapeHtml(bestBefore)}</div>` : ''}
             </div>
           `;
@@ -5650,7 +5944,7 @@
 
       const scores = { 0: 0, 1: 0, 2: 0, 3: 0 };
       kentState.history.forEach(h => {
-        if (scores[h.teamId] !== undefined) scores[h.teamId]++;
+        if (scores[h.teamId] !== undefined) scores[h.teamId] = roundPts(scores[h.teamId] + scoringConfig.kent.winPts);
       });
 
       const roundsPlayed = kentState.history.length;
@@ -5774,7 +6068,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.history)) {
             return {
-              penaltyPerBoom: [1, 2, 3].includes(Number(parsed.penaltyPerBoom)) ? Number(parsed.penaltyPerBoom) : 1,
+              penaltyPerBoom: Number(parsed.penaltyPerBoom) >= 0 ? roundPts(parsed.penaltyPerBoom) : 1,
               history: parsed.history
             };
           }
@@ -5954,7 +6248,7 @@
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.history)) {
             return {
-              penaltyPerHit: [1, 2, 3].includes(Number(parsed.penaltyPerHit)) ? Number(parsed.penaltyPerHit) : 1,
+              penaltyPerHit: Number(parsed.penaltyPerHit) >= 0 ? roundPts(parsed.penaltyPerHit) : 1,
               history: parsed.history
             };
           }
@@ -6121,7 +6415,7 @@
             return {
               cups: parsed.cups.map(Boolean),
               currentPlayerIdx: (Number(parsed.currentPlayerIdx) || 0) % 8,
-              penaltyPerDrink: [1, 2, 3].includes(Number(parsed.penaltyPerDrink)) ? Number(parsed.penaltyPerDrink) : 1,
+              penaltyPerDrink: Number(parsed.penaltyPerDrink) >= 0 ? roundPts(parsed.penaltyPerDrink) : 1,
               history: parsed.history
             };
           }
@@ -6334,15 +6628,23 @@
         const raw = localStorage.getItem(OLYMPIC_META_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
+          const rawAdj = parsed.gameAdjustments && typeof parsed.gameAdjustments === 'object' ? parsed.gameAdjustments : {};
+          const gameAdjustments = {};
+          Object.keys(rawAdj).forEach(k => {
+            if (Array.isArray(rawAdj[k]) && rawAdj[k].length === 8) {
+              gameAdjustments[k] = rawAdj[k].map(v => Number(v) || 0);
+            }
+          });
           return {
             bonuses: Array.isArray(parsed.bonuses) && parsed.bonuses.length === 8
               ? parsed.bonuses.map(v => Number(v) || 0)
               : [0, 0, 0, 0, 0, 0, 0, 0],
-            excluded: Array.isArray(parsed.excluded) ? parsed.excluded : []
+            excluded: Array.isArray(parsed.excluded) ? parsed.excluded : [],
+            gameAdjustments
           };
         }
       } catch (e) {}
-      return { bonuses: [0, 0, 0, 0, 0, 0, 0, 0], excluded: [] };
+      return { bonuses: [0, 0, 0, 0, 0, 0, 0, 0], excluded: [], gameAdjustments: {} };
     }
 
     const olympicMeta = loadOlympicMeta();
@@ -6402,7 +6704,7 @@
             primary: s.points,
             secondary: -(s.shots + s.sprays)
           }));
-          const res = assignRankedPoints(items, OB_MAJOR_IND);
+          const res = assignRankedPoints(items, getObScale('getwet'));
           for (let i = 0; i < 8; i++) {
             points[i] = res[i].points;
             ranks[i] = res[i].rank;
@@ -6426,16 +6728,16 @@
                 if (idx !== -1) { points[idx] = ob; ranks[idx] = rnk; }
               });
             };
-            assignTeam(first, OB_MAJOR_PAIR[0], 1);
-            assignTeam(second, OB_MAJOR_PAIR[1], 2);
+            assignTeam(first, getObScale('beerpong')[0], 1);
+            assignTeam(second, getObScale('beerpong')[1], 2);
             if (bpState.thirdWinner !== null) {
               const third = bpState.teams.find(t => t.id === bpState.thirdWinner);
               const fourth = bpState.thirdWinner === semi1Lose.id ? semi2Lose : semi1Lose;
-              assignTeam(third, OB_MAJOR_PAIR[2], 3);
-              assignTeam(fourth, OB_MAJOR_PAIR[3], 4);
+              assignTeam(third, getObScale('beerpong')[2], 3);
+              assignTeam(fourth, getObScale('beerpong')[3], 4);
             } else {
-              assignTeam(semi1Lose, OB_MAJOR_PAIR[2], 3);
-              assignTeam(semi2Lose, OB_MAJOR_PAIR[2], 3);
+              assignTeam(semi1Lose, getObScale('beerpong')[2], 3);
+              assignTeam(semi2Lose, getObScale('beerpong')[2], 3);
             }
           }
         }
@@ -6452,7 +6754,7 @@
         if (hasAny) {
           played = true;
           const items = arState.scores.map((s, idx) => ({ key: idx, primary: s, secondary: 0 }));
-          const res = assignRankedPoints(items, OB_QUICK_IND);
+          const res = assignRankedPoints(items, getObScale('roulette'));
           for (let i = 0; i < 8; i++) {
             points[i] = res[i].points;
             ranks[i] = res[i].rank;
@@ -6469,18 +6771,18 @@
             const idx = findOlympicPlayerIndexByName(name);
             if (idx !== -1) { points[idx] = ob; ranks[idx] = rnk; }
           };
-          // Nejdřív všem 3 OB (čtvrtfinalisté), pak přepsat TOP 4
-          hrState.players.forEach(name => setP(name, 2, 5));
+          const hrScale = getObScale('hookring');
+          hrState.players.forEach(name => setP(name, hrScale[4] ?? 2, 5));
           if (hrState.thirdWinner) {
             const fourth = hrState.thirdWinner === sf1Lose ? sf2Lose : sf1Lose;
-            setP(fourth, 4, 4);
-            setP(hrState.thirdWinner, 6, 3);
+            setP(fourth, hrScale[3] ?? 4, 4);
+            setP(hrState.thirdWinner, hrScale[2] ?? 6, 3);
           } else {
-            setP(sf1Lose, 6, 3);
-            setP(sf2Lose, 6, 3);
+            setP(sf1Lose, hrScale[2] ?? 6, 3);
+            setP(sf2Lose, hrScale[2] ?? 6, 3);
           }
-          setP(second, 8, 2);
-          setP(first, 10, 1);
+          setP(second, hrScale[1] ?? 8, 2);
+          setP(first, hrScale[0] ?? 10, 1);
         }
         const hrBetsRes = computeHrBetStats();
         if (hrBetsRes.evaluatedCount > 0) {
@@ -6495,7 +6797,7 @@
           const counts = [0, 0, 0, 0, 0, 0, 0, 0];
           shState.history.forEach(i => { if (counts[i] !== undefined) counts[i]++; });
           const items = counts.map((c, idx) => ({ key: idx, primary: c, secondary: 0 }));
-          const res = assignRankedPoints(items, OB_QUICK_IND);
+          const res = assignRankedPoints(items, getObScale('stickyhands'));
           for (let i = 0; i < 8; i++) {
             points[i] = res[i].points;
             ranks[i] = res[i].rank;
@@ -6506,7 +6808,7 @@
           played = true;
           hgState.finishOrder.forEach((entry, rankIdx) => {
             if (entry.playerIdx >= 0 && entry.playerIdx < 8) {
-              points[entry.playerIdx] = OB_MAJOR_IND[rankIdx] ?? 1;
+              points[entry.playerIdx] = getObScale('healthgames')[rankIdx] ?? 0;
               ranks[entry.playerIdx] = rankIdx + 1;
             }
           });
@@ -6517,7 +6819,7 @@
           actState.finishOrder.forEach((entry, rankIdx) => {
             const team = actState.teams.find(t => t.id === entry.teamId);
             if (!team) return;
-            const ob = OB_MAJOR_PAIR[rankIdx] ?? 3;
+            const actScale = getObScale('activity'); const ob = actScale[rankIdx] ?? 0;
             team.members.forEach(m => {
               const idx = findOlympicPlayerIndexByName(m);
               if (idx !== -1) { points[idx] = ob; ranks[idx] = rankIdx + 1; }
@@ -6533,7 +6835,7 @@
             primary: t.points,
             secondary: t.crossedCount
           }));
-          const res = assignRankedPoints(items, OB_MED_IND);
+          const res = assignRankedPoints(items, getObScale('paperplanes'));
           for (let i = 0; i < 8; i++) {
             points[i] = res[i].points;
             ranks[i] = res[i].rank;
@@ -6545,7 +6847,7 @@
           const scores = { 0: 0, 1: 0, 2: 0, 3: 0 };
           kentState.history.forEach(h => { if (scores[h.teamId] !== undefined) scores[h.teamId]++; });
           const items = kentState.teams.map(t => ({ key: t.id, primary: scores[t.id] || 0, secondary: 0 }));
-          const res = assignRankedPoints(items, OB_MED_PAIR);
+          const res = assignRankedPoints(items, getObScale('kent'));
           kentState.teams.forEach(t => {
             const r = res[t.id];
             t.members.forEach(m => {
@@ -6586,6 +6888,17 @@
         }
       }
 
+      const adjArr = (olympicMeta.gameAdjustments && Array.isArray(olympicMeta.gameAdjustments[discId]))
+        ? olympicMeta.gameAdjustments[discId]
+        : null;
+      if (adjArr && adjArr.some(v => v !== 0)) {
+        played = true;
+        for (let i = 0; i < 8; i++) {
+          points[i] += Number(adjArr[i]) || 0;
+        }
+      }
+
+      for (let i = 0; i < 8; i++) points[i] = roundPts(points[i]);
       return { id: discId, played, points, ranks };
     }
 
@@ -6627,7 +6940,7 @@
         });
 
         const bonus = olympicMeta.bonuses[idx] || 0;
-        total += bonus;
+        total = roundPts(total + bonus);
 
         return { idx, name, total, bonus, golds, silvers, bronzes, byDisc };
       });
@@ -6978,6 +7291,7 @@
       // 15. Meta olympiády (bonusy a vyřazené disciplíny)
       olympicMeta.bonuses = [0, 0, 0, 0, 0, 0, 0, 0];
       olympicMeta.excluded = [];
+      olympicMeta.gameAdjustments = {};
       saveOlympicMeta();
 
       document.getElementById('masterResetModal').classList.add('hidden');
@@ -7521,6 +7835,7 @@
         exportedAt: new Date().toISOString(),
         olympicPlayers,
         olympicMeta,
+        scoringConfig,
         gwSavedStats,
         gwSession,
         bpState,
@@ -7569,7 +7884,21 @@
             olympicMeta.bonuses = Array.isArray(data.olympicMeta.bonuses) && data.olympicMeta.bonuses.length === 8
               ? data.olympicMeta.bonuses.map(v => Number(v) || 0) : [0, 0, 0, 0, 0, 0, 0, 0];
             olympicMeta.excluded = Array.isArray(data.olympicMeta.excluded) ? data.olympicMeta.excluded : [];
+            const rawImpAdj = data.olympicMeta.gameAdjustments && typeof data.olympicMeta.gameAdjustments === 'object'
+              ? data.olympicMeta.gameAdjustments : {};
+            const cleanImpAdj = {};
+            Object.keys(rawImpAdj).forEach(k => {
+              if (Array.isArray(rawImpAdj[k]) && rawImpAdj[k].length === 8) {
+                cleanImpAdj[k] = rawImpAdj[k].map(v => Number(v) || 0);
+              }
+            });
+            olympicMeta.gameAdjustments = cleanImpAdj;
             saveOlympicMeta();
+          }
+          if (data.scoringConfig && typeof data.scoringConfig === 'object') {
+            scoringConfig = sanitizeScoringConfig(data.scoringConfig);
+            saveScoringConfig();
+            syncScoringLabelsUI();
           }
           if (Array.isArray(data.gwSavedStats) && data.gwSavedStats.length === 8) {
             gwSavedStats = data.gwSavedStats.map(s => ({
@@ -7732,6 +8061,7 @@
       document.getElementById('cardFormModal').classList.add('hidden');
       document.getElementById('editorModal').classList.add('hidden');
       renderSetupCategories();
+      if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
       if (isGameRunning()) {
         showToast('💾 Změny uloženy. Projeví se v nové hře nebo po promíchání.');
       }
@@ -7744,7 +8074,9 @@
         if (modal.classList.contains('hidden')) openSecretEditor();
         else closeSecretEditor();
       } else if (e.key === 'Escape') {
-        if (!document.getElementById('cardFormModal').classList.contains('hidden')) {
+        if (!document.getElementById('secretPasswordModal').classList.contains('hidden')) {
+          closeSecretPasswordModal();
+        } else if (!document.getElementById('cardFormModal').classList.contains('hidden')) {
           document.getElementById('cardFormModal').classList.add('hidden');
         } else if (!document.getElementById('editorModal').classList.contains('hidden')) {
           closeSecretEditor();
@@ -8112,18 +8444,25 @@
       const disconnectBtn = document.getElementById('fsDisconnectBtn');
       const unsupportedNotice = document.getElementById('fsUnsupportedNotice');
 
+      const fallbackSaveBtn = document.getElementById('fsFallbackSaveBtn');
+      const fallbackLoadBtn = document.getElementById('fsFallbackLoadBtn');
+
       if (!supportsFSA) {
         createBtn.classList.add('hidden');
         openBtn.classList.add('hidden');
         reconnectBtn.classList.add('hidden');
         saveNowBtn.classList.add('hidden');
         disconnectBtn.classList.add('hidden');
+        if (fallbackSaveBtn) fallbackSaveBtn.classList.remove('hidden');
+        if (fallbackLoadBtn) fallbackLoadBtn.classList.remove('hidden');
         unsupportedNotice.classList.remove('hidden');
         badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-xl bg-slate-800 border border-white/10 text-slate-300 truncate';
-        badge.textContent = '🟡 Pouze localStorage (prohlížeč nepodporuje přímý zápis)';
+        badge.textContent = '🟡 iPad / Safari: ukládej karty tlačítkem do JSON';
         return;
       }
 
+      if (fallbackSaveBtn) fallbackSaveBtn.classList.add('hidden');
+      if (fallbackLoadBtn) fallbackLoadBtn.classList.add('hidden');
       unsupportedNotice.classList.add('hidden');
       createBtn.classList.remove('hidden');
       openBtn.classList.remove('hidden');
@@ -8316,6 +8655,624 @@
     renderSetupCategories();
     showScreen('hub');
     initSavedFileHandle();
+
+    // =========================================================================
+    // 14. iPAD RYCHLÉ ULOŽENÍ DO JSON + TAJNÝ PŘÍSTUP S HESLEM (v19)
+    // =========================================================================
+    const SECRET_EDITOR_PASSWORD = 'penis123';
+
+    document.getElementById('quickSaveJsonBtn').addEventListener('click', () => {
+      exportOlympicBackup();
+    });
+
+    const fsFallbackSaveBtnEl = document.getElementById('fsFallbackSaveBtn');
+    if (fsFallbackSaveBtnEl) {
+      fsFallbackSaveBtnEl.addEventListener('click', () => {
+        document.getElementById('editorExportBtn').click();
+      });
+    }
+    const fsFallbackLoadBtnEl = document.getElementById('fsFallbackLoadBtn');
+    if (fsFallbackLoadBtnEl) {
+      fsFallbackLoadBtnEl.addEventListener('click', () => {
+        document.getElementById('editorImportFile').click();
+      });
+    }
+
+    function openSecretPasswordModal() {
+      const modal = document.getElementById('secretPasswordModal');
+      const input = document.getElementById('secretPasswordInput');
+      const err = document.getElementById('secretPasswordError');
+      input.value = '';
+      input.type = 'password';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeSecretPasswordModal() {
+      document.getElementById('secretPasswordModal').classList.add('hidden');
+      document.getElementById('secretPasswordInput').value = '';
+      document.getElementById('secretPasswordError').classList.add('hidden');
+    }
+
+    document.getElementById('secretAccessIconBtn').addEventListener('click', openSecretPasswordModal);
+    document.getElementById('secretPwdCloseBtn').addEventListener('click', closeSecretPasswordModal);
+    document.getElementById('secretPwdCancelBtn').addEventListener('click', closeSecretPasswordModal);
+
+    document.getElementById('secretPwdToggleEye').addEventListener('click', () => {
+      const input = document.getElementById('secretPasswordInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      input.focus();
+    });
+
+    document.getElementById('secretPasswordModal').addEventListener('click', e => {
+      if (e.target.id === 'secretPasswordModal') closeSecretPasswordModal();
+    });
+
+    document.getElementById('secretPasswordForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const input = document.getElementById('secretPasswordInput');
+      const err = document.getElementById('secretPasswordError');
+      const form = document.getElementById('secretPasswordForm');
+
+      if (input.value === SECRET_EDITOR_PASSWORD) {
+        soundCorrect();
+        closeSecretPasswordModal();
+        openSecretEditor();
+      } else {
+        soundWrong();
+        err.classList.remove('hidden');
+        form.classList.remove('pulse-wrong');
+        void form.offsetWidth;
+        form.classList.add('pulse-wrong');
+        input.value = '';
+        input.focus();
+      }
+    });
+
+    // =========================================================================
+    // 15. TAJNÝ EDITOR – ZÁLOŽKA ÚPRAVA BODŮ V JEDNOTLIVÝCH HRÁCH (v20)
+    // =========================================================================
+    let editorActiveTab = 'cards';
+    let editorSelectedGameId = 'getwet';
+
+    function getGameAdjustmentArray(discId) {
+      if (!olympicMeta.gameAdjustments) olympicMeta.gameAdjustments = {};
+      if (!Array.isArray(olympicMeta.gameAdjustments[discId]) || olympicMeta.gameAdjustments[discId].length !== 8) {
+        olympicMeta.gameAdjustments[discId] = [0, 0, 0, 0, 0, 0, 0, 0];
+      }
+      return olympicMeta.gameAdjustments[discId];
+    }
+
+    let editorSelectedScoringId = 'getwet';
+
+    function switchEditorTab(tab) {
+      editorActiveTab = tab;
+      const isCards = tab === 'cards';
+      const isScoring = tab === 'scoring';
+      const isGames = tab === 'games';
+
+      document.getElementById('editorCardsSection').classList.toggle('hidden', !isCards);
+      document.getElementById('editorScoringSection').classList.toggle('hidden', !isScoring);
+      document.getElementById('editorGamesSection').classList.toggle('hidden', !isGames);
+
+      const cardsBtn = document.getElementById('editorTabCardsBtn');
+      const scoringBtn = document.getElementById('editorTabScoringBtn');
+      const gamesBtn = document.getElementById('editorTabGamesBtn');
+
+      const baseCls = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-black transition active:scale-[0.98] ';
+      const inactiveCls = baseCls + 'bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300';
+
+      cardsBtn.className = isCards ? baseCls + 'bg-cyan-500/25 border border-cyan-400 text-cyan-100' : inactiveCls;
+      scoringBtn.className = isScoring ? baseCls + 'bg-fuchsia-500/25 border border-fuchsia-400 text-fuchsia-100' : inactiveCls;
+      gamesBtn.className = isGames ? baseCls + 'bg-amber-500/25 border border-amber-400 text-amber-100' : inactiveCls;
+
+      if (isScoring) renderEditorScoringPanel();
+      if (isGames) renderEditorGamesPanel();
+    }
+
+    function renderScoringNumberRow(key, label, sub, value, step = 0.5, min = 0) {
+      return `
+        <div class="rounded-2xl p-3 bg-slate-900/80 border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-black text-white">${escapeHtml(label)}</div>
+            ${sub ? `<div class="text-[11px] text-slate-400">${escapeHtml(sub)}</div>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-sc-key="${key}" data-sc-delta="-${step}" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-xs font-black active:scale-95 transition">−${fmtPts(step)}</button>
+            <input type="number" step="any" min="${min}" data-sc-input="${key}" value="${roundPts(value)}" class="w-20 text-center py-1.5 rounded-xl bg-slate-950 border border-fuchsia-400/45 text-sm font-black text-fuchsia-200 focus:outline-none focus:border-fuchsia-300" />
+            <button type="button" data-sc-key="${key}" data-sc-delta="${step}" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-xs font-black active:scale-95 transition">+${fmtPts(step)}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyScoringChange(key, newVal) {
+      const val = Math.max(0, roundPts(newVal));
+      const id = editorSelectedScoringId;
+
+      if (key === 'gw.quiz') scoringConfig.gw.quiz = val;
+      else if (key === 'gw.task') scoringConfig.gw.task = val;
+      else if (key === 'gw.rule') scoringConfig.gw.rule = val;
+      else if (key === 'pp.cross') scoringConfig.pp.cross = val;
+      else if (key.startsWith('pp.rank.')) {
+        const i = Number(key.split('.')[2]);
+        scoringConfig.pp.rank[i] = val;
+      } else if (key === 'sh.catchPts') scoringConfig.sh.catchPts = val;
+      else if (key === 'ar.hitPts') scoringConfig.ar.hitPts = val;
+      else if (key === 'kent.winPts') scoringConfig.kent.winPts = val;
+      else if (key === 'bp.betStake') { bpState.betStake = val; saveBpState(); }
+      else if (key === 'hr.betStake') { hrState.betStake = val; saveHrState(); }
+      else if (key === 'ttb.penalty') { ttbState.penaltyPerBoom = val; saveTtbState(); }
+      else if (key === 'pr.penalty') { prState.penaltyPerHit = val; savePrState(); }
+      else if (key === 'sc.penalty') { scState.penaltyPerDrink = val; saveScState(); }
+      else if (key.startsWith('ob.')) {
+        const parts = key.split('.');
+        const dId = parts[1];
+        const idx = Number(parts[2]);
+        if (scoringConfig.ob[dId] && idx >= 0 && idx < scoringConfig.ob[dId].length) {
+          scoringConfig.ob[dId][idx] = val;
+        }
+      }
+
+      saveScoringConfig();
+      syncScoringLabelsUI();
+      if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+      if (id === 'getwet' && gwSession.active && !gwSession.finished) renderCurrentCard();
+      renderEditorScoringPanel();
+    }
+
+    function getScoringValueByKey(key) {
+      if (key === 'gw.quiz') return scoringConfig.gw.quiz;
+      if (key === 'gw.task') return scoringConfig.gw.task;
+      if (key === 'gw.rule') return scoringConfig.gw.rule;
+      if (key === 'pp.cross') return scoringConfig.pp.cross;
+      if (key.startsWith('pp.rank.')) return scoringConfig.pp.rank[Number(key.split('.')[2])];
+      if (key === 'sh.catchPts') return scoringConfig.sh.catchPts;
+      if (key === 'ar.hitPts') return scoringConfig.ar.hitPts;
+      if (key === 'kent.winPts') return scoringConfig.kent.winPts;
+      if (key === 'bp.betStake') return bpState.betStake;
+      if (key === 'hr.betStake') return hrState.betStake;
+      if (key === 'ttb.penalty') return ttbState.penaltyPerBoom;
+      if (key === 'pr.penalty') return prState.penaltyPerHit;
+      if (key === 'sc.penalty') return scState.penaltyPerDrink;
+      if (key.startsWith('ob.')) {
+        const parts = key.split('.');
+        return scoringConfig.ob[parts[1]][Number(parts[2])];
+      }
+      return 0;
+    }
+
+    function renderEditorScoringPanel() {
+      const picker = document.getElementById('editorScoringPicker');
+      const detail = document.getElementById('editorScoringDetailBox');
+      if (!picker || !detail) return;
+
+      const def = getDefaultScoringConfig();
+      picker.innerHTML = '';
+      OLYMPIC_DISCIPLINES.forEach(d => {
+        const isSel = editorSelectedScoringId === d.id;
+        let isModified = false;
+        if (def.ob[d.id] && JSON.stringify(scoringConfig.ob[d.id]) !== JSON.stringify(def.ob[d.id])) isModified = true;
+        if (d.id === 'getwet' && JSON.stringify(scoringConfig.gw) !== JSON.stringify(def.gw)) isModified = true;
+        if (d.id === 'paperplanes' && JSON.stringify(scoringConfig.pp) !== JSON.stringify(def.pp)) isModified = true;
+        if (d.id === 'stickyhands' && scoringConfig.sh.catchPts !== def.sh.catchPts) isModified = true;
+        if (d.id === 'roulette' && scoringConfig.ar.hitPts !== def.ar.hitPts) isModified = true;
+        if (d.id === 'kent' && scoringConfig.kent.winPts !== def.kent.winPts) isModified = true;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `rounded-2xl p-2.5 border text-left transition active:scale-95 flex items-center justify-between gap-1.5 ${
+          isSel
+            ? 'bg-fuchsia-500/25 border-fuchsia-400 text-white shadow-md shadow-fuchsia-500/15'
+            : 'bg-slate-900/80 hover:bg-slate-800 border-white/10 text-slate-300'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-base shrink-0">${d.icon}</span>
+            <span class="text-xs font-bold truncate">${escapeHtml(d.short)}</span>
+          </div>
+          ${isModified ? '<span class="w-2 h-2 rounded-full bg-fuchsia-400 shrink-0" title="Vlastní nastavení bodů"></span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          editorSelectedScoringId = d.id;
+          soundTick();
+          renderEditorScoringPanel();
+        });
+        picker.appendChild(btn);
+      });
+
+      const d = OLYMPIC_DISCIPLINES.find(x => x.id === editorSelectedScoringId) || OLYMPIC_DISCIPLINES[0];
+      let innerRulesHtml = '';
+
+      if (d.id === 'getwet') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-cyan-300">🎯 Herní body uvnitř Get Wet</div>
+            ${renderScoringNumberRow('gw.quiz', 'Kvíz / Pravda-Lež (správně)', 'Kolik bodů hráč dostane za správnou odpověď (např. 0.5, 1, 2)', scoringConfig.gw.quiz, 0.5)}
+            ${renderScoringNumberRow('gw.task', 'Splněný úkol / výzva', 'Kolik bodů hráč dostane za splněný úkol', scoringConfig.gw.task, 0.5)}
+            ${renderScoringNumberRow('gw.rule', 'Skupinové pravidlo (OK)', 'Kolik bodů hráč dostane za odehrání karty pravidla', scoringConfig.gw.rule, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'paperplanes') {
+        const beforeRows = scoringConfig.pp.rank.map((v, i) =>
+          renderScoringNumberRow(`pp.rank.${i}`, `${i + 1}. místo před cílovou čarou`, 'Body v rámci jednoho kola', v, 0.5)
+        ).join('');
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-teal-300">✈️ Bodování v jednom kole Vlaštovek</div>
+            ${renderScoringNumberRow('pp.cross', 'Přelet za cílovou čáru', 'Body pro každého, kdo přeletí cílovou čáru', scoringConfig.pp.cross, 0.5)}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">${beforeRows}</div>
+          </div>
+        `;
+      } else if (d.id === 'stickyhands') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-violet-300">🖐️ Bodování uvnitř hry</div>
+            ${renderScoringNumberRow('sh.catchPts', 'Body za 1 ulovený předmět', 'Kolik bodů hráč získá v tabulce Lepicích rukou za každé kolo', scoringConfig.sh.catchPts, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'roulette') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-rose-300">🎡 Bodování uvnitř rulety</div>
+            ${renderScoringNumberRow('ar.hitPts', 'Body za přesnou trefu čísla', 'Kolik bodů se přičte při trefě panáku', scoringConfig.ar.hitPts, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'kent') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-indigo-300">🃏 Bodování uvnitř Kentu</div>
+            ${renderScoringNumberRow('kent.winPts', 'Body za vyhrané kolo dvojice', 'Kolik bodů získá vítězná dvojice za jedno kolo', scoringConfig.kent.winPts, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'beerpong') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-amber-300">🎰 Sázky diváků (Beer Pong)</div>
+            ${renderScoringNumberRow('bp.betStake', 'Výše sázky diváků (±OB)', 'Kolik olympijských bodů se přičte/odečte za sázku na zápas', bpState.betStake, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'hookring') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-emerald-300">🎰 Sázky diváků (Háček a kroužek)</div>
+            ${renderScoringNumberRow('hr.betStake', 'Výše sázky diváků (±OB)', 'Kolik olympijských bodů se přičte/odečte za sázku na zápas', hrState.betStake, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'tiktakbum') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-red-300">💣 Trestný odečet do olympiády</div>
+            ${renderScoringNumberRow('ttb.penalty', 'Odečet OB za 1 výbuch bomby', 'Odečítá se přímo z celkového žebříčku (např. 0.5, 1, 2)', ttbState.penaltyPerBoom, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'prasatka') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-pink-300">🐷 Trestný odečet do olympiády</div>
+            ${renderScoringNumberRow('pr.penalty', 'Odečet OB za 1 zastavení kostek', 'Odečítá se přímo z celkového žebříčku', prState.penaltyPerHit, 0.5)}
+          </div>
+        `;
+      } else if (d.id === 'sixcups') {
+        innerRulesHtml = `
+          <div class="space-y-2">
+            <div class="text-xs font-black uppercase tracking-wider text-amber-300">🥃 Trestný odečet do olympiády</div>
+            ${renderScoringNumberRow('sc.penalty', 'Odečet OB za 1 vypitou sklenici', 'Odečítá se přímo z celkového žebříčku', scState.penaltyPerDrink, 0.5)}
+          </div>
+        `;
+      }
+
+      let obSectionHtml = '';
+      if (scoringConfig.ob[d.id]) {
+        const scale = scoringConfig.ob[d.id];
+        const labels = d.id === 'hookring'
+          ? ['🥇 1. místo (Vítěz)', '🥈 2. místo (Finále)', '🥉 3. místo', '4. místo (Semifinále)', '5.–8. místo (Čtvrtfinále)']
+          : scale.map((_, i) => (i === 0 ? '🥇 1. místo' : i === 1 ? '🥈 2. místo' : i === 2 ? '🥉 3. místo' : `${i + 1}. místo`));
+
+        const obRows = scale.map((v, i) =>
+          renderScoringNumberRow(`ob.${d.id}.${i}`, labels[i], 'Olympijské body (OB) do velkého žebříčku', v, 1)
+        ).join('');
+
+        obSectionHtml = `
+          <div class="space-y-2 pt-2 border-t border-white/10">
+            <div class="text-xs font-black uppercase tracking-wider text-amber-300">🏆 Olympijské body (OB) za konečné pořadí v disciplíně</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${obRows}</div>
+          </div>
+        `;
+      }
+
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${d.icon}</span>
+            <div>
+              <h4 class="text-base sm:text-lg font-black text-white">${escapeHtml(d.short)} • Pravidla bodování</h4>
+              <p class="text-[11px] text-slate-400">Změna se projeví okamžitě a automaticky přepočítá celkový žebříček.</p>
+            </div>
+          </div>
+          <button id="esResetThisGameBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-bold active:scale-95 transition">
+            ↺ Výchozí pro ${escapeHtml(d.short)}
+          </button>
+        </div>
+        ${innerRulesHtml}
+        ${obSectionHtml}
+      `;
+
+      detail.querySelectorAll('button[data-sc-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.scKey;
+          const delta = Number(btn.dataset.scDelta);
+          const cur = getScoringValueByKey(k);
+          soundTick();
+          applyScoringChange(k, cur + delta);
+        });
+      });
+
+      detail.querySelectorAll('input[data-sc-input]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const k = inp.dataset.scInput;
+          const val = parseFloat(String(inp.value).replace(',', '.'));
+          applyScoringChange(k, Number.isFinite(val) ? val : 0);
+        });
+      });
+
+      document.getElementById('esResetThisGameBtn').addEventListener('click', () => {
+        const defaults = getDefaultScoringConfig();
+        if (defaults.ob[d.id]) scoringConfig.ob[d.id] = defaults.ob[d.id].slice();
+        if (d.id === 'getwet') scoringConfig.gw = { ...defaults.gw };
+        if (d.id === 'paperplanes') scoringConfig.pp = { cross: defaults.pp.cross, rank: defaults.pp.rank.slice() };
+        if (d.id === 'stickyhands') scoringConfig.sh = { ...defaults.sh };
+        if (d.id === 'roulette') scoringConfig.ar = { ...defaults.ar };
+        if (d.id === 'kent') scoringConfig.kent = { ...defaults.kent };
+        if (d.id === 'beerpong') { bpState.betStake = 1; saveBpState(); }
+        if (d.id === 'hookring') { hrState.betStake = 1; saveHrState(); }
+        if (d.id === 'tiktakbum') { ttbState.penaltyPerBoom = 1; saveTtbState(); }
+        if (d.id === 'prasatka') { prState.penaltyPerHit = 1; savePrState(); }
+        if (d.id === 'sixcups') { scState.penaltyPerDrink = 1; saveScState(); }
+        saveScoringConfig();
+        syncScoringLabelsUI();
+        if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+        soundTick();
+        renderEditorScoringPanel();
+        showToast(`↺ Výchozí bodování pro ${d.short} obnoveno.`);
+      });
+    }
+
+    function renderEditorGamesPanel() {
+      const picker = document.getElementById('editorGamesPicker');
+      const detail = document.getElementById('editorGameDetailBox');
+      if (!picker || !detail) return;
+
+      const allItems = [
+        ...OLYMPIC_DISCIPLINES,
+        { id: '__bonuses__', icon: '⭐', name: 'Extra bonusy mimo hry', short: 'Bonusy', tier: 'bonus' }
+      ];
+
+      picker.innerHTML = '';
+      allItems.forEach(item => {
+        const isSel = editorSelectedGameId === item.id;
+        let hasAdj = false;
+        if (item.id === '__bonuses__') {
+          hasAdj = (olympicMeta.bonuses || []).some(v => v !== 0);
+        } else {
+          const arr = olympicMeta.gameAdjustments && olympicMeta.gameAdjustments[item.id];
+          hasAdj = Array.isArray(arr) && arr.some(v => v !== 0);
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `rounded-2xl p-2.5 border text-left transition active:scale-95 flex items-center justify-between gap-1.5 ${
+          isSel
+            ? 'bg-amber-500/25 border-amber-400 text-white shadow-md shadow-amber-500/15'
+            : 'bg-slate-900/80 hover:bg-slate-800 border-white/10 text-slate-300'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-base shrink-0">${item.icon}</span>
+            <span class="text-xs font-bold truncate">${escapeHtml(item.short)}</span>
+          </div>
+          ${hasAdj ? '<span class="w-2 h-2 rounded-full bg-amber-400 shrink-0" title="Má ruční úpravy bodů"></span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          editorSelectedGameId = item.id;
+          soundTick();
+          renderEditorGamesPanel();
+        });
+        picker.appendChild(btn);
+      });
+
+      const players = getOlympicPlayerNames();
+      const isGlobalBonus = editorSelectedGameId === '__bonuses__';
+      const discMeta = allItems.find(x => x.id === editorSelectedGameId) || allItems[0];
+      const excludedSet = new Set(olympicMeta.excluded || []);
+      const isIncluded = isGlobalBonus ? true : !excludedSet.has(discMeta.id);
+
+      let adjValues;
+      let basePoints = [0, 0, 0, 0, 0, 0, 0, 0];
+
+      if (isGlobalBonus) {
+        adjValues = olympicMeta.bonuses;
+      } else {
+        adjValues = getGameAdjustmentArray(discMeta.id);
+        const res = computeDisciplineResult(discMeta.id);
+        for (let i = 0; i < 8; i++) {
+          basePoints[i] = (res.points[i] || 0) - (Number(adjValues[i]) || 0);
+        }
+      }
+
+      const rowsHtml = players.map((name, idx) => {
+        const base = basePoints[idx];
+        const adj = Number(adjValues[idx]) || 0;
+        const total = base + adj;
+        const adjColor = adj > 0 ? 'text-emerald-300' : adj < 0 ? 'text-rose-300' : 'text-slate-400';
+
+        return `
+          <div class="rounded-2xl p-3 bg-slate-900/80 border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-black text-white truncate">${idx + 1}. ${escapeHtml(name)}</div>
+              <div class="text-[11px] text-slate-400">
+                ${isGlobalBonus
+                  ? `Extra bonus: <strong class="${adjColor}">${adj > 0 ? '+' + adj : adj} OB</strong>`
+                  : `Ze hry: <strong class="text-slate-200">${base} OB</strong> • Úprava: <strong class="${adjColor}">${adj > 0 ? '+' + adj : adj} OB</strong> • Celkem: <strong class="text-amber-300">${total} OB</strong>`
+                }
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-eg-p="${idx}" data-eg-d="-5" class="px-2.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-rose-200 text-xs font-black active:scale-95 transition">−5</button>
+              <button type="button" data-eg-p="${idx}" data-eg-d="-1" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-xs font-black active:scale-95 transition">−1</button>
+              <input type="number" data-eg-input="${idx}" value="${adj}" class="w-16 text-center py-1.5 rounded-xl bg-slate-950 border border-white/15 text-sm font-black ${adjColor} focus:outline-none focus:border-amber-400" />
+              <button type="button" data-eg-p="${idx}" data-eg-d="1" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-white text-xs font-black active:scale-95 transition">+1</button>
+              <button type="button" data-eg-p="${idx}" data-eg-d="5" class="px-2.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-emerald-200 text-xs font-black active:scale-95 transition">+5</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">${discMeta.icon}</span>
+            <div>
+              <h4 class="text-base sm:text-lg font-black text-white">${escapeHtml(discMeta.name)}</h4>
+              <p class="text-[11px] text-slate-400">${isGlobalBonus ? 'Přičítá se rovnou k celkovému skóre olympiády' : 'Ruční úpravy (±OB) se přičítají přímo k výsledku této disciplíny'}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${!isGlobalBonus ? `
+              <button id="egToggleIncludedBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-black border transition active:scale-95 ${
+                isIncluded ? 'bg-emerald-500/20 border-emerald-400/40 text-emerald-200' : 'bg-slate-800 border-white/10 text-slate-400'
+              }">
+                ${isIncluded ? '✓ Započítává se' : '⛔ Vyřazena z bodů'}
+              </button>
+            ` : ''}
+            <button id="egAddAll1Btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-bold active:scale-95 transition">+1 všem</button>
+            <button id="egAddAll2Btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-bold active:scale-95 transition">+2 všem</button>
+            <button id="egResetGameBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-rose-200 text-xs font-bold active:scale-95 transition">↺ Vynulovat hru</button>
+          </div>
+        </div>
+        <div class="space-y-2">${rowsHtml}</div>
+      `;
+
+      const applyDelta = (pIdx, delta) => {
+        if (isGlobalBonus) {
+          olympicMeta.bonuses[pIdx] = (Number(olympicMeta.bonuses[pIdx]) || 0) + delta;
+        } else {
+          const arr = getGameAdjustmentArray(discMeta.id);
+          arr[pIdx] = (Number(arr[pIdx]) || 0) + delta;
+        }
+        saveOlympicMeta();
+        if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+        soundTick();
+        renderEditorGamesPanel();
+      };
+
+      detail.querySelectorAll('button[data-eg-p]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyDelta(Number(btn.dataset.egP), Number(btn.dataset.egD));
+        });
+      });
+
+      detail.querySelectorAll('input[data-eg-input]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const pIdx = Number(inp.dataset.egInput);
+          const val = parseInt(inp.value, 10) || 0;
+          if (isGlobalBonus) {
+            olympicMeta.bonuses[pIdx] = val;
+          } else {
+            const arr = getGameAdjustmentArray(discMeta.id);
+            arr[pIdx] = val;
+          }
+          saveOlympicMeta();
+          if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+          renderEditorGamesPanel();
+        });
+      });
+
+      const togBtn = document.getElementById('egToggleIncludedBtn');
+      if (togBtn) {
+        togBtn.addEventListener('click', () => {
+          const idx = olympicMeta.excluded.indexOf(discMeta.id);
+          if (idx === -1) olympicMeta.excluded.push(discMeta.id);
+          else olympicMeta.excluded.splice(idx, 1);
+          saveOlympicMeta();
+          if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+          soundTick();
+          renderEditorGamesPanel();
+        });
+      }
+
+      document.getElementById('egAddAll1Btn').addEventListener('click', () => {
+        for (let i = 0; i < 8; i++) {
+          if (isGlobalBonus) olympicMeta.bonuses[i] = (Number(olympicMeta.bonuses[i]) || 0) + 1;
+          else {
+            const arr = getGameAdjustmentArray(discMeta.id);
+            arr[i] = (Number(arr[i]) || 0) + 1;
+          }
+        }
+        saveOlympicMeta();
+        if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+        soundCorrect();
+        renderEditorGamesPanel();
+        showToast(`✅ Přidáno +1 OB všem hráčům (${discMeta.short}).`);
+      });
+
+      document.getElementById('egAddAll2Btn').addEventListener('click', () => {
+        for (let i = 0; i < 8; i++) {
+          if (isGlobalBonus) olympicMeta.bonuses[i] = (Number(olympicMeta.bonuses[i]) || 0) + 2;
+          else {
+            const arr = getGameAdjustmentArray(discMeta.id);
+            arr[i] = (Number(arr[i]) || 0) + 2;
+          }
+        }
+        saveOlympicMeta();
+        if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+        soundCorrect();
+        renderEditorGamesPanel();
+        showToast(`✅ Přidáno +2 OB všem hráčům (${discMeta.short}).`);
+      });
+
+      document.getElementById('egResetGameBtn').addEventListener('click', () => {
+        if (isGlobalBonus) {
+          olympicMeta.bonuses = [0, 0, 0, 0, 0, 0, 0, 0];
+        } else {
+          if (olympicMeta.gameAdjustments) delete olympicMeta.gameAdjustments[discMeta.id];
+        }
+        saveOlympicMeta();
+        if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+        soundTick();
+        renderEditorGamesPanel();
+        showToast(`↺ Úpravy bodů pro ${discMeta.short} byly vynulovány.`);
+      });
+    }
+
+    document.getElementById('editorTabCardsBtn').addEventListener('click', () => switchEditorTab('cards'));
+    document.getElementById('editorTabScoringBtn').addEventListener('click', () => switchEditorTab('scoring'));
+    document.getElementById('editorResetAllScoringBtn').addEventListener('click', () => {
+      scoringConfig = getDefaultScoringConfig();
+      bpState.betStake = 1; saveBpState();
+      hrState.betStake = 1; saveHrState();
+      ttbState.penaltyPerBoom = 1; saveTtbState();
+      prState.penaltyPerHit = 1; savePrState();
+      scState.penaltyPerDrink = 1; saveScState();
+      saveScoringConfig();
+      syncScoringLabelsUI();
+      if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+      soundTick();
+      renderEditorScoringPanel();
+      showToast('↺ Výchozí bodování všech 12 her bylo obnoveno.');
+    });
+    syncScoringLabelsUI();
+    document.getElementById('editorTabGamesBtn').addEventListener('click', () => switchEditorTab('games'));
+    document.getElementById('editorResetAllGameAdjBtn').addEventListener('click', () => {
+      olympicMeta.gameAdjustments = {};
+      olympicMeta.bonuses = [0, 0, 0, 0, 0, 0, 0, 0];
+      saveOlympicMeta();
+      if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+      soundTick();
+      renderEditorGamesPanel();
+      showToast('↺ Všechny ruční úpravy bodů v hrách byly vynulovány.');
+    });
   </script>
 </body>
 </html>
