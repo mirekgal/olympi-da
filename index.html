@@ -8823,11 +8823,7 @@
       updateFsUI(false);
     }
 
-    // Inicializace při načtení
-    renderHubPlayers();
-    renderSetupCategories();
-    showScreen('hub');
-    initSavedFileHandle();
+    // (Inicializace přesunuta na konec skriptu až po definici všech modulů)
 
     // =========================================================================
     // 14. iPAD RYCHLÉ ULOŽENÍ DO JSON + TAJNÝ PŘÍSTUP S HESLEM (v19)
@@ -9689,6 +9685,15 @@
         });
       }
     }
+
+    // =========================================================================
+    // 17. INICIALIZACE APLIKACE PO NAČTENÍ VŠECH MODULŮ
+    // =========================================================================
+    syncScoringLabelsUI();
+    renderHubPlayers();
+    renderSetupCategories();
+    showScreen('hub');
+    initSavedFileHandle();
   </script>
 </body>
 </html>
