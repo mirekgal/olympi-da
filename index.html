@@ -617,6 +617,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="bpBetStakeSelect" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-bold text-amber-200 focus:outline-none focus:border-amber-400">
+          <option value="0.5">Sázky: ±0,5 OB</option>
           <option value="1">Sázky: ±1 OB</option>
           <option value="2">Sázky: ±2 OB</option>
           <option value="3">Sázky: ±3 OB</option>
@@ -699,6 +700,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="hrBetStakeSelect" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-bold text-emerald-200 focus:outline-none focus:border-emerald-400">
+          <option value="0.5">Sázky: ±0,5 OB</option>
           <option value="1">Sázky: ±1 OB</option>
           <option value="2">Sázky: ±2 OB</option>
           <option value="3">Sázky: ±3 OB</option>
@@ -1350,6 +1352,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="ttbPenaltySelect" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-bold text-rose-200 focus:outline-none focus:border-red-400">
+          <option value="0.5">Výbuch: −0,5 OB</option>
           <option value="1">Výbuch: −1 OB</option>
           <option value="2">Výbuch: −2 OB</option>
           <option value="3">Výbuch: −3 OB</option>
@@ -1439,6 +1442,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="prPenaltySelect" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-bold text-pink-200 focus:outline-none focus:border-pink-400">
+          <option value="0.5">Zastavení: −0,5 OB</option>
           <option value="1">Zastavení: −1 OB</option>
           <option value="2">Zastavení: −2 OB</option>
           <option value="3">Zastavení: −3 OB</option>
@@ -1526,6 +1530,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="scPenaltySelect" class="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-bold text-amber-200 focus:outline-none focus:border-amber-400">
+          <option value="0.5">Vypití: −0,5 OB</option>
           <option value="1">Vypití: −1 OB</option>
           <option value="2">Vypití: −2 OB</option>
           <option value="3">Vypití: −3 OB</option>
@@ -7414,7 +7419,7 @@
       hrState.finalWinner = null;
       hrState.thirdWinner = null;
       hrState.bets = emptyHrBets();
-      hrOpenBetPanels.clear();
+      hrClosedBetPanels.clear();
       saveHrState();
 
       // 7. Lepicí ruce
