@@ -181,8 +181,11 @@
 
   <!-- RYCHLÉ ULOŽENÍ DO JSON + TAJNÝ PŘÍSTUP (VŽDY PO RUCE NA iPADU) -->
   <div id="topRightQuickBar" class="fixed z-30 flex items-center gap-2">
-    <button id="quickSaveJsonBtn" type="button" class="glass px-3.5 py-2 rounded-xl border border-cyan-400/40 bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-100 text-xs sm:text-sm font-black shadow-lg shadow-black/30 transition active:scale-95 flex items-center gap-1.5" title="Uložit celou olympiádu do JSON souboru">
+    <button id="quickSaveJsonBtn" type="button" class="glass px-3 sm:px-3.5 py-2 rounded-xl border border-cyan-400/40 bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-100 text-xs sm:text-sm font-black shadow-lg shadow-black/30 transition active:scale-95 flex items-center gap-1.5" title="Uložit celou olympiádu do JSON souboru">
       <span>💾</span><span>Uložit JSON</span>
+    </button>
+    <button id="quickLoadJsonBtn" type="button" class="glass px-3 sm:px-3.5 py-2 rounded-xl border border-emerald-400/40 bg-emerald-500/20 hover:bg-emerald-500/35 text-emerald-100 text-xs sm:text-sm font-black shadow-lg shadow-black/30 transition active:scale-95 flex items-center gap-1.5" title="Načíst stav olympiády z JSON zálohy">
+      <span>📂</span><span>Načíst JSON</span>
     </button>
     <button id="secretAccessIconBtn" type="button" class="glass w-9 h-9 rounded-xl border border-white/10 bg-slate-900/50 text-slate-400 hover:text-white opacity-40 hover:opacity-100 transition active:scale-95 flex items-center justify-center text-sm" title="Tajný přístup" aria-label="Tajný přístup">
       🔒
@@ -483,21 +486,7 @@
           <h3 class="font-bold text-base flex items-center gap-2"><span>👥</span> Sestava Silvestrovské olympiády (8 hráčů)</h3>
           <p class="text-xs text-slate-400">Jména se automaticky propisují do všech her i celkového žebříčku.</p>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="hubExportBackupBtn" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 text-xs font-bold transition active:scale-95" title="Uložit stav celé olympiády do JSON souboru (např. na OneDrive)">
-            ⬇️ Záloha JSON
-          </button>
-          <button id="hubImportBackupBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-xs font-bold transition active:scale-95" title="Načíst stav olympiády z JSON zálohy">
-            ⬆️ Načíst JSON
-          </button>
-          <input id="olympicBackupFileInput" type="file" accept=".json,application/json" class="hidden" />
-          <button id="resetOlympicPlayersBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition active:scale-95">
-            ↺ Obnovit jména
-          </button>
-          <button id="hubMasterResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs font-black transition active:scale-95">
-            🗑️ Reset celé olympiády
-          </button>
-        </div>
+        <input id="olympicBackupFileInput" type="file" accept=".json,application/json" class="hidden" />
       </div>
       <div id="hubPlayersGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
     </div>
@@ -522,18 +511,7 @@
         <button id="lbOpenCeremonyBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-fuchsia-500 text-slate-950 text-xs font-black hover:brightness-110 active:scale-95 transition shadow-lg shadow-amber-500/20">
           🎆 Velké vyhlášení
         </button>
-        <button id="lbResetBonusesBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition active:scale-95">
-          ↺ Reset bonusů
-        </button>
-        <button id="lbExportBackupBtn" type="button" class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-200 text-xs font-bold transition active:scale-95">
-          ⬇️ Záloha JSON
-        </button>
-        <button id="lbImportBackupBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-xs font-bold transition active:scale-95">
-          ⬆️ Načíst JSON
-        </button>
-        <button id="lbMasterResetBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 text-rose-200 text-xs font-black transition active:scale-95">
-          🗑️ Reset celé olympiády
-        </button>
+
       </div>
     </header>
 
@@ -542,7 +520,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2"><span>🏅</span> Celkové pořadí hráčů</h2>
-          <p class="text-xs text-slate-400">Body se automaticky přepočítávají z výsledků všech odehraných her. Pomocí ± můžeš udělit extra bonusové body.</p>
+          <p class="text-xs text-slate-400">Body se automaticky přepočítávají z výsledků všech odehraných her (včetně případných bonusů z tajného editoru).</p>
         </div>
         <span id="lbDisciplinesCountBadge" class="text-xs font-black px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300">
           0 / 12 disciplín
@@ -904,6 +882,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Dobrovolné sázky na vítěze -->
+    <div id="shWinnerBetsBox" class="mt-5"></div>
   </div>
 
   <!-- ==================== HEALTH GAMES (HRY NA ZDRAVÍ) SCREEN ==================== -->
@@ -989,6 +970,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Dobrovolné sázky na vítěze -->
+    <div id="hgWinnerBetsBox" class="mt-5"></div>
   </div>
 
   <!-- ==================== ACTIVITY (AKTIVITY) SCREEN ==================== -->
@@ -1092,6 +1076,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Dobrovolné sázky na vítěze -->
+    <div id="actWinnerBetsBox" class="mt-5"></div>
   </div>
 
   <!-- ==================== PAPER PLANES (VLAŠTOVKY) SCREEN ==================== -->
@@ -1235,6 +1222,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Dobrovolné sázky na vítěze -->
+    <div id="ppWinnerBetsBox" class="mt-5"></div>
   </div>
 
   <!-- ==================== KENT (KARETNÍ HRA VE DVOJICÍCH) SCREEN ==================== -->
@@ -1339,6 +1329,9 @@
         </div>
       </div>
     </div>
+
+    <!-- Dobrovolné sázky na vítěze -->
+    <div id="kentWinnerBetsBox" class="mt-5"></div>
   </div>
 
   <!-- ==================== TIK TAK BUM (ČASOVANÁ BOMBA) SCREEN ==================== -->
@@ -1618,7 +1611,7 @@
           <h1 class="text-base sm:text-lg font-black bg-gradient-to-r from-rose-400 via-amber-300 to-rose-400 bg-clip-text text-transparent leading-tight">
             🎡 ALKOHOLOVÁ RULETA
           </h1>
-          <p class="text-[11px] text-slate-400">Každý tipuje 2 čísla • Zbylá čísla na stejném panáku zešednou</p>
+          <p class="text-[11px] text-slate-400">Vypitý panák se vyřazuje ze hry • Náhodné pořadí každého kola až do posledního panáku</p>
         </div>
       </div>
       <div class="flex items-center gap-2">
@@ -1947,7 +1940,7 @@
   </div>
 
   <!-- ==================== MASTER RESET MODAL ==================== -->
-  <div id="masterResetModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
+  <div id="masterResetModal" class="hidden fixed inset-0 z-[65] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6">
     <div class="glass rounded-3xl max-w-lg w-full p-6 sm:p-8 border-2 border-rose-500/45 text-center shadow-2xl space-y-4 card-enter">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500/20 border border-rose-400/45 flex items-center justify-center text-4xl">🗑️</div>
       <div>
@@ -2186,6 +2179,22 @@
 
         <!-- Detail vybrané disciplíny -->
         <div id="editorGameDetailBox" class="glass rounded-3xl p-4 sm:p-5 border border-white/15 space-y-4"></div>
+
+        <!-- Správa olympiády (pouze pod heslem) -->
+        <div class="rounded-3xl p-4 sm:p-5 bg-rose-500/10 border border-rose-500/35 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm sm:text-base font-black text-rose-200">🛡️ Správa olympiády (chráněno heslem)</h4>
+            <p class="text-xs text-slate-300 mt-0.5">Obnovení výchozích jmen hráčů nebo kompletní reset celé olympiády.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="editorResetPlayersBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-slate-200 text-xs font-bold transition active:scale-95">
+              ↺ Obnovit jména hráčů
+            </button>
+            <button id="editorMasterResetBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/45 text-rose-100 text-xs font-black transition active:scale-95">
+              🗑️ Reset celé olympiády
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -3869,7 +3878,8 @@
       });
     }
 
-    document.getElementById('resetOlympicPlayersBtn').addEventListener('click', () => {
+    const _resetPlBtn = document.getElementById('editorResetPlayersBtn');
+    if (_resetPlBtn) _resetPlBtn.addEventListener('click', () => {
       olympicPlayers = DEFAULT_OLYMPIC_PLAYERS.slice();
       saveOlympicPlayers();
       syncOlympicPlayersToGetWet();
@@ -4271,9 +4281,10 @@
     });
 
     // =========================================================================
-    // 11C. ALKOHOLOVÁ RULETA (16 PANÁKŮ, ČÍSLA 1–36 + 0, 2 TIPY NA HRÁČE)
+    // 11C. ALKOHOLOVÁ RULETA (16 PANÁKŮ, VYŘAZOVÁNÍ VYPITÝCH PANÁKŮ, RANDOM POŘADÍ)
     // =========================================================================
     const AR_BOARD_KEY = 'silvestr_alkohol_ruleta_scores_v1';
+    const AR_ELIM_KEY = 'silvestr_alkohol_ruleta_elim_v1';
     const AR_SHOTS = [
       { id: 'b1', color: 'black', nums: [4, 22] },
       { id: 'b2', color: 'black', nums: [33, 17] },
@@ -4309,12 +4320,27 @@
       return [0, 0, 0, 0, 0, 0, 0, 0];
     }
 
+    function loadArEliminated() {
+      try {
+        const raw = localStorage.getItem(AR_ELIM_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            const validIds = new Set(AR_SHOTS.map(s => s.id));
+            return parsed.filter(id => validIds.has(id));
+          }
+        }
+      } catch (e) {}
+      return [];
+    }
+
     const arState = {
       scores: loadArScores(),
+      eliminatedShotIds: loadArEliminated(),
       history: [],
       roundNum: 1,
-      phase: 'draft',
-      order: [],
+      phase: 'draft', // 'draft' | 'spin' | 'result' | 'finished'
+      order: [],      // pickSlots: pole indexů hráčů (0..7) délky remainingShots
       pickHistory: [],
       lastResult: null
     };
@@ -4322,6 +4348,7 @@
     function saveArScores() {
       try {
         localStorage.setItem(AR_BOARD_KEY, JSON.stringify(arState.scores));
+        localStorage.setItem(AR_ELIM_KEY, JSON.stringify(arState.eliminatedShotIds));
       } catch (e) {}
     }
 
@@ -4329,13 +4356,68 @@
       return getOlympicPlayerNames();
     }
 
+    function getArRemainingShots() {
+      const elimSet = new Set(arState.eliminatedShotIds);
+      return AR_SHOTS.filter(s => !elimSet.has(s.id));
+    }
+
+    function buildArPickSlots(count) {
+      const slots = [];
+      while (slots.length < count) {
+        const batch = cryptoShuffle([0, 1, 2, 3, 4, 5, 6, 7]);
+        for (let i = 0; i < batch.length && slots.length < count; i++) {
+          slots.push(batch[i]);
+        }
+      }
+      return slots;
+    }
+
     function startArRound(incrementRound = false) {
+      const remaining = getArRemainingShots();
+      if (remaining.length === 0) {
+        arState.phase = 'finished';
+        arState.order = [];
+        arState.pickHistory = [];
+        renderAlkoholRoulette();
+        return;
+      }
       if (incrementRound) arState.roundNum++;
       arState.phase = 'draft';
-      arState.order = cryptoShuffle([0, 1, 2, 3, 4, 5, 6, 7]);
+      arState.order = buildArPickSlots(remaining.length);
       arState.pickHistory = [];
       arState.lastResult = null;
       renderAlkoholRoulette();
+    }
+
+    function drinkLastRemainingArShot(playerIdx) {
+      const remaining = getArRemainingShots();
+      if (remaining.length !== 1) return;
+      const lastShot = remaining[0];
+      const players = getArPlayers();
+
+      arState.scores[playerIdx] = roundPts((arState.scores[playerIdx] || 0) + scoringConfig.ar.hitPts);
+      arState.eliminatedShotIds.push(lastShot.id);
+      saveArScores();
+      soundPunish(false);
+
+      arState.lastResult = {
+        num: lastShot.nums[0],
+        nums: lastShot.nums,
+        color: lastShot.color,
+        winnerIdx: playerIdx,
+        winnerName: players[playerIdx],
+        wasLastShot: true
+      };
+      arState.history.unshift({
+        round: arState.roundNum,
+        num: lastShot.nums.join('/'),
+        color: lastShot.color,
+        text: `${players[playerIdx]} (+${fmtPts(scoringConfig.ar.hitPts)} b. • POSLEDNÍ PANÁK!)`
+      });
+      if (arState.history.length > 20) arState.history.pop();
+      arState.phase = 'finished';
+      renderAlkoholRoulette();
+      showToast(`🥃 Poslední panák vypil/a ${players[playerIdx]}! Všech 16 panáků je prázdných.`);
     }
 
     function handleArNumberClick(num) {
@@ -4343,44 +4425,65 @@
       const shot = AR_NUM_TO_SHOT[num];
       if (!shot) return;
 
+      // Vyřazený (již vypitý) panák nelze vybrat ani v draftu, ani ve spinu
+      if (arState.eliminatedShotIds.includes(shot.id)) {
+        showToast('🥃 Tento panák už byl vypit a je vyřazen ze hry!');
+        return;
+      }
+
+      const remainingCount = getArRemainingShots().length;
+
       if (arState.phase === 'draft') {
         if (arState.pickHistory.some(p => p.shotId === shot.id)) return;
-        const turnIdx = Math.floor(arState.pickHistory.length / 2);
-        const playerIdx = arState.order[turnIdx];
+        const pickIdx = arState.pickHistory.length;
+        const playerIdx = arState.order[pickIdx];
+        if (playerIdx === undefined) return;
+
         arState.pickHistory.push({ playerIdx, num, shotId: shot.id });
         soundTick();
 
-        if (arState.pickHistory.length >= 16) {
+        if (arState.pickHistory.length >= remainingCount) {
           arState.phase = 'spin';
           soundCorrect();
-          showToast('🎡 Všichni natipovali! Roztoč fyzickou ruletu a klikni na výherní číslo.');
+          showToast(remainingCount === 1
+            ? '🥃 Poslední panák vybrán! Roztočte ruletu nebo ho rovnou vypijte.'
+            : '🎡 Všechny zbývající panáky jsou rozebrány! Roztoč fyzickou ruletu a klikni na výherní číslo.');
         }
         renderAlkoholRoulette();
       } else if (arState.phase === 'spin') {
         const hit = arState.pickHistory.find(p => p.num === num);
         if (hit) {
           arState.scores[hit.playerIdx] = roundPts((arState.scores[hit.playerIdx] || 0) + scoringConfig.ar.hitPts);
+          if (!arState.eliminatedShotIds.includes(shot.id)) {
+            arState.eliminatedShotIds.push(shot.id);
+          }
           saveArScores();
           soundPunish(false);
+          const leftAfter = getArRemainingShots().length;
           arState.lastResult = {
             num,
+            nums: shot.nums,
             color: shot.color,
             winnerIdx: hit.playerIdx,
-            winnerName: players[hit.playerIdx]
+            winnerName: players[hit.playerIdx],
+            wasLastShot: leftAfter === 0
           };
           arState.history.unshift({
             round: arState.roundNum,
             num,
             color: shot.color,
-            text: `${players[hit.playerIdx]} (+${fmtPts(scoringConfig.ar.hitPts)} b. • panák!)`
+            text: `${players[hit.playerIdx]} (+${fmtPts(scoringConfig.ar.hitPts)} b. • panák vyřazen!)`
           });
+          if (arState.history.length > 20) arState.history.pop();
+          arState.phase = leftAfter === 0 ? 'finished' : 'result';
         } else {
           soundWrong();
           arState.lastResult = {
             num,
             color: shot.color,
             winnerIdx: null,
-            winnerName: null
+            winnerName: null,
+            wasLastShot: false
           };
           arState.history.unshift({
             round: arState.roundNum,
@@ -4388,17 +4491,24 @@
             color: shot.color,
             text: 'Nikdo nepije (vedlejší číslo)'
           });
+          if (arState.history.length > 20) arState.history.pop();
+          arState.phase = 'result';
         }
-        if (arState.history.length > 15) arState.history.pop();
-        arState.phase = 'result';
         renderAlkoholRoulette();
       }
     }
 
     function renderAlkoholRoulette() {
       const players = getArPlayers();
-      if (arState.order.length !== 8) {
-        arState.order = cryptoShuffle([0, 1, 2, 3, 4, 5, 6, 7]);
+      const remainingShots = getArRemainingShots();
+      const remainingCount = remainingShots.length;
+      const elimSet = new Set(arState.eliminatedShotIds);
+
+      if (remainingCount === 0 && arState.phase !== 'finished') {
+        arState.phase = 'finished';
+      } else if (arState.phase === 'draft' && arState.order.length !== remainingCount) {
+        arState.order = buildArPickSlots(remainingCount);
+        arState.pickHistory = [];
       }
 
       const phaseBadge = document.getElementById('arPhaseBadge');
@@ -4407,45 +4517,78 @@
       const undoBtn = document.getElementById('arUndoBtn');
       const resultBox = document.getElementById('arSpinResultBox');
       const resultContent = document.getElementById('arSpinResultContent');
+      const nextRoundBtn = document.getElementById('arNextRoundFromResultBtn');
 
-      if (arState.phase === 'draft') {
+      if (arState.phase === 'finished') {
+        phaseBadge.textContent = `🏆 Všech 16 panáků vypito!`;
+        promptTitle.textContent = '🎉 Alkoholová ruleta je dohrána!';
+        promptSub.textContent = 'Všechny panáky byly postupně vyřazeny. Výsledky jsou zapsány do celkového žebříčku olympiády.';
+        undoBtn.classList.add('hidden');
+        resultBox.classList.remove('hidden');
+
+        const rankedFin = players.map((name, idx) => ({ name, score: arState.scores[idx] || 0 }))
+          .sort((a, b) => b.score - a.score);
+        resultContent.innerHTML = `
+          <div class="text-4xl mb-1">🏆🥃🎉</div>
+          <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Konec hry • 16 / 16 panáků vypito</div>
+          <div class="text-2xl sm:text-3xl font-black text-white mt-1">Vítěz: ${escapeHtml(rankedFin[0].name)} (${fmtPts(rankedFin[0].score)} b.)</div>
+          ${arState.lastResult && arState.lastResult.winnerName ? `<div class="text-xs font-bold text-rose-300 mt-1">Poslední panák dopil/a: ${escapeHtml(arState.lastResult.winnerName)}</div>` : ''}
+        `;
+        nextRoundBtn.textContent = '🔄 Nová ruleta (znovu 16 plných panáků)';
+      } else if (arState.phase === 'draft') {
         const pickCount = arState.pickHistory.length;
-        const playerTurn = Math.floor(pickCount / 2);
-        const pickNumInTurn = (pickCount % 2) + 1;
-        const currPlayerIdx = arState.order[playerTurn];
+        const currPlayerIdx = arState.order[pickCount];
+        const myTotalSlots = arState.order.filter(idx => idx === currPlayerIdx).length;
+        const myDoneSlots = arState.pickHistory.filter(p => p.playerIdx === currPlayerIdx).length;
 
-        phaseBadge.textContent = `Kolo ${arState.roundNum} • Výběr ${pickCount + 1} / 16`;
-        promptTitle.textContent = `Na řadě je: ${players[currPlayerIdx]} (${pickNumInTurn}. tip ze 2)`;
-        promptSub.textContent = 'Klikni na libovolné dostupné číslo. Zbylá čísla ze stejného panáku okamžitě zešednou.';
+        phaseBadge.textContent = `Kolo ${arState.roundNum} • 🥃 Zbývá ${remainingCount} / 16 panáků • Výběr ${pickCount + 1} / ${remainingCount}`;
+        if (remainingCount === 1) {
+          promptTitle.textContent = `🥃 POSLEDNÍ PANÁK! Náhodný los vybral: ${players[currPlayerIdx]}`;
+          promptSub.textContent = 'Zbývá už jen jeden jediný panák – klikni na jeho číslo v mřížce, nebo ho rovnou vypij tlačítkem níže!';
+          resultBox.classList.remove('hidden');
+          const lastShot = remainingShots[0];
+          resultContent.innerHTML = `
+            <div class="text-4xl mb-1">🥃🔥</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Poslední 1 panák (${lastShot.color === 'red' ? 'červený' : 'černý'} • čísla ${lastShot.nums.join(', ')})</div>
+            <div class="text-2xl font-black text-white mt-1">Los určil: ${escapeHtml(players[currPlayerIdx])}!</div>
+          `;
+          nextRoundBtn.textContent = `🥃 ${players[currPlayerIdx]} vypil/a poslední panák (+${fmtPts(scoringConfig.ar.hitPts)} b.)`;
+        } else {
+          promptTitle.textContent = `Na řadě je: ${players[currPlayerIdx]} (${myDoneSlots + 1}. tip z ${myTotalSlots})`;
+          promptSub.textContent = 'Klikni na dostupné číslo. Zbylá čísla ze stejného panáku zešednou, vypité panáky jsou vyřazené.';
+          resultBox.classList.add('hidden');
+        }
         undoBtn.classList.toggle('hidden', pickCount === 0);
-        resultBox.classList.add('hidden');
       } else if (arState.phase === 'spin') {
-        phaseBadge.textContent = `Kolo ${arState.roundNum} • Roztoč ruletu!`;
+        phaseBadge.textContent = `Kolo ${arState.roundNum} • 🥃 Zbývá ${remainingCount} / 16 panáků • Roztoč ruletu!`;
         promptTitle.textContent = '🎡 Roztočte fyzickou ruletu a klikněte na výherní číslo!';
-        promptSub.textContent = 'Přesná trefa = hráč kope panáka a získá +1 bod. Vedlejší (šedé) číslo = nic se neděje.';
+        promptSub.textContent = 'Přesná trefa = hráč kope panáka, získá body a všechna čísla tohoto panáku se vyřadí do dalšího kola.';
         undoBtn.classList.remove('hidden');
         resultBox.classList.add('hidden');
       } else {
         const res = arState.lastResult;
-        phaseBadge.textContent = `Kolo ${arState.roundNum} • Vyhodnoceno`;
+        phaseBadge.textContent = `Kolo ${arState.roundNum} • 🥃 Zbývá ${remainingCount} / 16 panáků`;
         promptTitle.textContent = `Padlo číslo ${res.num} (${res.color === 'red' ? 'červený' : 'černý'} panák)`;
-        promptSub.textContent = 'Spusť další kolo pro nový náhodný výběr čísel.';
+        promptSub.textContent = 'Spusť další kolo – pořadí hráčů se znovu náhodně vylosuje.';
         undoBtn.classList.add('hidden');
         resultBox.classList.remove('hidden');
+        nextRoundBtn.textContent = remainingCount === 1
+          ? '🎲 Vylosovat hráče na POSLEDNÍ panák!'
+          : `🎲 Další kolo (zbývá ${remainingCount} panáků)`;
 
         if (res.winnerIdx !== null) {
           resultContent.innerHTML = `
             <div class="text-4xl mb-1">🥃🎉</div>
             <div class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Přesná trefa • Číslo ${res.num}</div>
             <div class="text-2xl sm:text-3xl font-black text-white mt-1">${escapeHtml(res.winnerName)} KOPE PANÁKA!</div>
-            <div class="text-sm font-bold text-emerald-300 mt-1">+${fmtPts(scoringConfig.ar.hitPts)} b. připsáno do tabulky</div>
+            <div class="text-sm font-bold text-emerald-300 mt-1">+${fmtPts(scoringConfig.ar.hitPts)} b. • Čísla ${res.nums ? res.nums.join(', ') : res.num} jsou vyřazena ze hry</div>
           `;
         } else {
           resultContent.innerHTML = `
             <div class="text-4xl mb-1">💨</div>
             <div class="text-xs font-extrabold uppercase tracking-widest text-slate-400">Vedlejší číslo • ${res.num}</div>
             <div class="text-2xl font-black text-white mt-1">Nikdo nepije!</div>
-            <div class="text-xs text-slate-400 mt-1">Tohle číslo si nikdo přesně netipnul – žádné body se nepřičítají.</div>
+            <div class="text-xs text-slate-400 mt-1">Tohle číslo si nikdo přesně netipnul – panák zůstává ve hře.</div>
           `;
         }
       }
@@ -4466,10 +4609,11 @@
       orderedNums.forEach(n => {
         const shot = AR_NUM_TO_SHOT[n];
         const isRed = shot.color === 'red';
+        const isEliminated = elimSet.has(shot.id);
         const ownerIdx = pickedByNum[n];
-        const isPicked = ownerIdx !== undefined;
-        const isGrayedSibling = !isPicked && takenShotIds.has(shot.id);
-        const isWinningNum = arState.phase === 'result' && arState.lastResult && arState.lastResult.num === n;
+        const isPicked = !isEliminated && ownerIdx !== undefined;
+        const isGrayedSibling = !isEliminated && !isPicked && takenShotIds.has(shot.id);
+        const isWinningNum = (arState.phase === 'result' || arState.phase === 'finished') && arState.lastResult && arState.lastResult.num === n;
 
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -4477,6 +4621,9 @@
         let cls = 'rounded-2xl p-2 sm:p-2.5 border text-center transition flex flex-col items-center justify-center min-h-[58px] ';
         if (isWinningNum) {
           cls += 'bg-amber-400 text-slate-950 border-amber-200 ring-2 ring-amber-300 scale-105 font-black ';
+        } else if (isEliminated) {
+          cls += 'bg-slate-950/40 border-white/5 text-slate-700 opacity-30 line-through cursor-not-allowed ';
+          btn.disabled = true;
         } else if (isPicked) {
           cls += isRed
             ? 'bg-rose-600/85 border-rose-300 text-white shadow-md shadow-rose-500/20 '
@@ -4489,21 +4636,23 @@
             : 'bg-slate-900/90 hover:bg-slate-800 border-slate-600/70 text-slate-100 active:scale-95 ';
         }
 
-        if (arState.phase === 'spin') {
-          cls += 'cursor-pointer hover:ring-2 hover:ring-amber-400 ';
-          if (isGrayedSibling) cls = cls.replace('opacity-45', 'opacity-65 hover:opacity-100');
-        } else if (arState.phase === 'draft' && (isPicked || isGrayedSibling)) {
-          btn.disabled = true;
-          cls += 'cursor-not-allowed ';
-        } else if (arState.phase === 'result') {
-          btn.disabled = true;
+        if (!isEliminated) {
+          if (arState.phase === 'spin') {
+            cls += 'cursor-pointer hover:ring-2 hover:ring-amber-400 ';
+            if (isGrayedSibling) cls = cls.replace('opacity-45', 'opacity-65 hover:opacity-100');
+          } else if (arState.phase === 'draft' && (isPicked || isGrayedSibling)) {
+            btn.disabled = true;
+            cls += 'cursor-not-allowed ';
+          } else if (arState.phase === 'result' || arState.phase === 'finished') {
+            btn.disabled = true;
+          }
         }
 
         btn.className = cls;
         btn.innerHTML = `
           <span class="text-base sm:text-lg font-black leading-none">${n}</span>
-          <span class="text-[10px] font-bold truncate max-w-full mt-1 ${isWinningNum ? 'text-slate-900' : isPicked ? 'text-amber-200' : 'text-slate-500'}">
-            ${isPicked ? escapeHtml(players[ownerIdx]) : (isGrayedSibling ? 'obsazeno' : (isRed ? 'červená' : 'černá'))}
+          <span class="text-[10px] font-bold truncate max-w-full mt-1 ${isWinningNum ? 'text-slate-900' : isEliminated ? 'text-slate-600' : isPicked ? 'text-amber-200' : 'text-slate-500'}">
+            ${isEliminated ? 'vypito ✕' : isPicked ? escapeHtml(players[ownerIdx]) : (isGrayedSibling ? 'obsazeno' : (isRed ? 'červená' : 'černá'))}
           </span>
         `;
         btn.addEventListener('click', () => handleArNumberClick(n));
@@ -4513,14 +4662,18 @@
       const picksSummary = document.getElementById('arPicksSummary');
       picksSummary.innerHTML = players.map((pName, idx) => {
         const myPicks = arState.pickHistory.filter(p => p.playerIdx === idx);
+        const myQuota = arState.order.filter(i => i === idx).length;
         const badges = myPicks.map(p => {
           const isRed = AR_NUM_TO_SHOT[p.num].color === 'red';
           return `<span class="px-2 py-0.5 rounded-lg text-xs font-black ${isRed ? 'bg-rose-600 text-white' : 'bg-slate-800 border border-slate-500 text-white'}">${p.num}</span>`;
         }).join(' ');
         return `
           <div class="rounded-xl p-2.5 bg-slate-900/75 border border-white/10">
-            <div class="text-xs font-bold text-slate-300 truncate mb-1">${escapeHtml(pName)}</div>
-            <div class="flex items-center gap-1.5 min-h-[22px]">${badges || '<span class="text-[11px] text-slate-600 italic">čeká...</span>'}</div>
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-xs font-bold text-slate-300 truncate">${escapeHtml(pName)}</span>
+              <span class="text-[10px] font-mono text-slate-500">${myPicks.length}/${myQuota}</span>
+            </div>
+            <div class="flex items-center gap-1.5 min-h-[22px]">${badges || (myQuota === 0 ? '<span class="text-[11px] text-slate-600 italic">mimo los</span>' : '<span class="text-[11px] text-slate-600 italic">čeká...</span>')}</div>
           </div>
         `;
       }).join('');
@@ -4534,7 +4687,7 @@
             <span class="text-xs font-black w-5 text-center">${i === 0 && r.score > 0 ? '🥇' : i === 1 && r.score > 0 ? '🥈' : i === 2 && r.score > 0 ? '🥉' : `#${i + 1}`}</span>
             <span class="text-sm font-bold text-white truncate">${escapeHtml(r.name)}</span>
           </div>
-          <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-black">${r.score} b.</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-black">${fmtPts(r.score)} b.</span>
         </div>
       `).join('');
 
@@ -4557,10 +4710,26 @@
     });
     document.getElementById('arBackToHubBtn').addEventListener('click', () => showScreen('hub'));
     document.getElementById('arNewRoundBtn').addEventListener('click', () => {
+      if (getArRemainingShots().length === 0) {
+        arState.eliminatedShotIds = [];
+        saveArScores();
+      }
       startArRound(true);
       showToast('🎲 Nové kolo rulety a nové náhodné pořadí!');
     });
-    document.getElementById('arNextRoundFromResultBtn').addEventListener('click', () => startArRound(true));
+    document.getElementById('arNextRoundFromResultBtn').addEventListener('click', () => {
+      if (arState.phase === 'finished') {
+        arState.eliminatedShotIds = [];
+        arState.roundNum = 1;
+        saveArScores();
+        startArRound(false);
+        showToast('🔄 Všech 16 panáků je znovu plných!');
+      } else if (arState.phase === 'draft' && getArRemainingShots().length === 1) {
+        drinkLastRemainingArShot(arState.order[0]);
+      } else {
+        startArRound(true);
+      }
+    });
     document.getElementById('arUndoBtn').addEventListener('click', () => {
       if (arState.pickHistory.length === 0) return;
       arState.pickHistory.pop();
@@ -4570,11 +4739,12 @@
     });
     document.getElementById('arResetBoardBtn').addEventListener('click', () => {
       arState.scores = [0, 0, 0, 0, 0, 0, 0, 0];
+      arState.eliminatedShotIds = [];
       arState.history = [];
       arState.roundNum = 1;
       saveArScores();
       startArRound(false);
-      showToast('↺ Žebříček Alkoholové rulety vynulován.');
+      showToast('↺ Alkoholová ruleta (body i všech 16 panáků) byla vynulována.');
     });
 
     // =========================================================================
@@ -4582,7 +4752,7 @@
     // =========================================================================
     const HR_STORAGE_KEY = 'silvestr_hookring_v1';
     const HR_MATCH_KEYS = ['qf0', 'qf1', 'qf2', 'qf3', 'sf0', 'sf1', 'final', 'third'];
-    const hrOpenBetPanels = new Set();
+    const hrClosedBetPanels = new Set();
 
     function emptyHrBets() {
       return { qf0: {}, qf1: {}, qf2: {}, qf3: {}, sf0: {}, sf1: {}, final: {}, third: {} };
@@ -4638,7 +4808,7 @@
       hrState.finalWinner = null;
       hrState.thirdWinner = null;
       hrState.bets = emptyHrBets();
-      hrOpenBetPanels.clear();
+      hrClosedBetPanels.clear();
       saveHrState();
       soundCorrect();
       renderHookRing();
@@ -4749,7 +4919,7 @@
         const spectators = getHrSpectatorIndices(pA, pB);
         const matchBets = (hrState.bets && hrState.bets[matchKey]) ? hrState.bets[matchKey] : {};
         const betCount = Object.keys(matchBets).length;
-        const isOpen = hrOpenBetPanels.has(matchKey);
+        const isOpen = !hrClosedBetPanels.has(matchKey);
         const shortA = pA.length > 6 ? pA.slice(0, 5) + '…' : pA;
         const shortB = pB.length > 6 ? pB.slice(0, 5) + '…' : pB;
 
@@ -4809,8 +4979,8 @@
         const tog = box.querySelector('button[data-hrbet-toggle]');
         if (tog) {
           tog.addEventListener('click', () => {
-            if (hrOpenBetPanels.has(matchKey)) hrOpenBetPanels.delete(matchKey);
-            else hrOpenBetPanels.add(matchKey);
+            if (hrClosedBetPanels.has(matchKey)) hrClosedBetPanels.delete(matchKey);
+            else hrClosedBetPanels.add(matchKey);
             renderHookRing();
           });
         }
@@ -5028,6 +5198,7 @@
       updateShPresetHighlight(shState.totalRounds);
       document.getElementById('shSetupPanel').classList.toggle('hidden', shState.active);
       document.getElementById('shGameArea').classList.toggle('hidden', !shState.active);
+      if (typeof renderWinnerBetsBox === 'function') renderWinnerBetsBox('stickyhands', 'shWinnerBetsBox');
       if (!shState.active) return;
 
       const played = shState.history.length;
@@ -5250,6 +5421,7 @@
       document.getElementById('hgCountLabel').textContent = `${finishedCount} / 8`;
       document.getElementById('hgFinishPickerBox').classList.toggle('hidden', allFinished);
       document.getElementById('hgPodiumBox').classList.toggle('hidden', !allFinished);
+      if (typeof renderWinnerBetsBox === 'function') renderWinnerBetsBox('healthgames', 'hgWinnerBetsBox');
 
       if (!allFinished) {
         const nextPts = getHgPointsForRank(finishedCount);
@@ -5440,6 +5612,7 @@
       document.getElementById('actScoringSelect').value = actState.scoring;
       document.getElementById('actEmptyState').classList.toggle('hidden', hasTeams);
       document.getElementById('actGameArea').classList.toggle('hidden', !hasTeams);
+      if (typeof renderWinnerBetsBox === 'function') renderWinnerBetsBox('activity', 'actWinnerBetsBox');
       if (!hasTeams) return;
 
       const finishedCount = actState.finishOrder.length;
@@ -5633,6 +5806,7 @@
       document.getElementById('ppRankStepBox').classList.toggle('hidden', ppState.phase !== 'rank');
       document.getElementById('ppBetweenRoundsBox').classList.toggle('hidden', ppState.phase !== 'between');
       document.getElementById('ppPodiumBox').classList.toggle('hidden', ppState.phase !== 'podium');
+      if (typeof renderWinnerBetsBox === 'function') renderWinnerBetsBox('paperplanes', 'ppWinnerBetsBox');
 
       if (ppState.phase === 'cross') {
         document.getElementById('ppCrossRoundBadge').textContent = `Kolo ${currentRoundNo} • Krok 1/2`;
@@ -5940,6 +6114,7 @@
       const hasTeams = kentState.teams.length === 4;
       document.getElementById('kentEmptyState').classList.toggle('hidden', hasTeams);
       document.getElementById('kentGameArea').classList.toggle('hidden', !hasTeams);
+      if (typeof renderWinnerBetsBox === 'function') renderWinnerBetsBox('kent', 'kentWinnerBetsBox');
       if (!hasTeams) return;
 
       const scores = { 0: 0, 1: 0, 2: 0, 3: 0 };
@@ -6888,6 +7063,16 @@
         }
       }
 
+      if (typeof computeWinnerBetsForGame === 'function' && ['stickyhands', 'healthgames', 'activity', 'paperplanes', 'kent'].includes(discId)) {
+        const wbRes = computeWinnerBetsForGame(discId);
+        if (wbRes.evaluatedCount > 0) {
+          played = true;
+          for (let i = 0; i < 8; i++) {
+            points[i] += wbRes.stats[i].delta;
+          }
+        }
+      }
+
       const adjArr = (olympicMeta.gameAdjustments && Array.isArray(olympicMeta.gameAdjustments[discId]))
         ? olympicMeta.gameAdjustments[discId]
         : null;
@@ -7065,29 +7250,12 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <div class="flex items-center gap-1 bg-slate-950/70 border border-white/10 rounded-xl p-1" title="Extra bonusové body">
-              <button type="button" data-bonus-dec="${s.idx}" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-rose-500/30 text-slate-200 font-black text-sm transition active:scale-95">−</button>
-              <span class="text-[10px] font-bold text-slate-400 px-1 uppercase">Bonus</span>
-              <button type="button" data-bonus-inc="${s.idx}" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-emerald-500/30 text-slate-200 font-black text-sm transition active:scale-95">+</button>
-            </div>
             <div class="min-w-[74px] text-right px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/35">
               <div class="text-lg sm:text-xl font-black text-amber-200 leading-none">${s.total}</div>
               <div class="text-[10px] font-extrabold text-amber-300/80 uppercase">OB</div>
             </div>
           </div>
         `;
-        row.querySelector('[data-bonus-dec]').addEventListener('click', () => {
-          olympicMeta.bonuses[s.idx] = (olympicMeta.bonuses[s.idx] || 0) - 1;
-          saveOlympicMeta();
-          soundTick();
-          renderGrandLeaderboard();
-        });
-        row.querySelector('[data-bonus-inc]').addEventListener('click', () => {
-          olympicMeta.bonuses[s.idx] = (olympicMeta.bonuses[s.idx] || 0) + 1;
-          saveOlympicMeta();
-          soundTick();
-          renderGrandLeaderboard();
-        });
         list.appendChild(row);
       });
 
@@ -7174,7 +7342,8 @@
       ceremonyStep = 0;
       showScreen('ceremony');
     });
-    document.getElementById('lbResetBonusesBtn').addEventListener('click', () => {
+    const _lbResetBon = document.getElementById('lbResetBonusesBtn');
+    if (_lbResetBon) _lbResetBon.addEventListener('click', () => {
       olympicMeta.bonuses = [0, 0, 0, 0, 0, 0, 0, 0];
       saveOlympicMeta();
       soundTick();
@@ -7229,6 +7398,7 @@
 
       // 5. Alkoholová ruleta
       arState.scores = [0, 0, 0, 0, 0, 0, 0, 0];
+      arState.eliminatedShotIds = [];
       arState.history = [];
       arState.roundNum = 1;
       arState.phase = 'draft';
@@ -7292,6 +7462,7 @@
       olympicMeta.bonuses = [0, 0, 0, 0, 0, 0, 0, 0];
       olympicMeta.excluded = [];
       olympicMeta.gameAdjustments = {};
+      if (typeof resetAllWinnerBets === 'function') resetAllWinnerBets();
       saveOlympicMeta();
 
       document.getElementById('masterResetModal').classList.add('hidden');
@@ -7300,8 +7471,8 @@
       showToast('🗑️ Celá Silvestrovská olympiáda byla kompletně vynulována!');
     }
 
-    document.getElementById('hubMasterResetBtn').addEventListener('click', openMasterResetModal);
-    document.getElementById('lbMasterResetBtn').addEventListener('click', openMasterResetModal);
+    const _edMasterBtn = document.getElementById('editorMasterResetBtn');
+    if (_edMasterBtn) _edMasterBtn.addEventListener('click', openMasterResetModal);
     document.getElementById('masterResetCancelBtn').addEventListener('click', () => {
       document.getElementById('masterResetModal').classList.add('hidden');
     });
@@ -7836,10 +8007,11 @@
         olympicPlayers,
         olympicMeta,
         scoringConfig,
+        winnerBetsState,
         gwSavedStats,
         gwSession,
         bpState,
-        arState: { scores: arState.scores, history: arState.history, roundNum: arState.roundNum },
+        arState: { scores: arState.scores, eliminatedShotIds: arState.eliminatedShotIds, history: arState.history, roundNum: arState.roundNum },
         hrState,
         shState,
         hgState,
@@ -7895,6 +8067,10 @@
             olympicMeta.gameAdjustments = cleanImpAdj;
             saveOlympicMeta();
           }
+          if (data.winnerBetsState && typeof data.winnerBetsState === 'object') {
+            winnerBetsState = sanitizeWinnerBetsState(data.winnerBetsState);
+            saveWinnerBetsState();
+          }
           if (data.scoringConfig && typeof data.scoringConfig === 'object') {
             scoringConfig = sanitizeScoringConfig(data.scoringConfig);
             saveScoringConfig();
@@ -7936,6 +8112,7 @@
           if (data.arState && typeof data.arState === 'object') {
             arState.scores = Array.isArray(data.arState.scores) && data.arState.scores.length === 8
               ? data.arState.scores.map(v => Number(v) || 0) : [0, 0, 0, 0, 0, 0, 0, 0];
+            arState.eliminatedShotIds = Array.isArray(data.arState.eliminatedShotIds) ? data.arState.eliminatedShotIds : [];
             arState.history = Array.isArray(data.arState.history) ? data.arState.history : [];
             arState.roundNum = Number(data.arState.roundNum) || 1;
             saveArScores();
@@ -8026,12 +8203,8 @@
       reader.readAsText(file, 'utf-8');
     }
 
-    document.getElementById('hubExportBackupBtn').addEventListener('click', exportOlympicBackup);
-    document.getElementById('lbExportBackupBtn').addEventListener('click', exportOlympicBackup);
-    document.getElementById('hubImportBackupBtn').addEventListener('click', () => {
-      document.getElementById('olympicBackupFileInput').click();
-    });
-    document.getElementById('lbImportBackupBtn').addEventListener('click', () => {
+    const _qLoadBtn = document.getElementById('quickLoadJsonBtn');
+    if (_qLoadBtn) _qLoadBtn.addEventListener('click', () => {
       document.getElementById('olympicBackupFileInput').click();
     });
     document.getElementById('olympicBackupFileInput').addEventListener('change', e => {
@@ -9273,6 +9446,249 @@
       renderEditorGamesPanel();
       showToast('↺ Všechny ruční úpravy bodů v hrách byly vynulovány.');
     });
+
+    // =========================================================================
+    // 16. UNIVERZÁLNÍ DOBROVOLNÉ SÁZENÍ NA VÍTĚZE (v24)
+    //     Pro: Lepicí ruce, Hry na zdraví, Aktivity, Vlaštovky, Kent
+    // =========================================================================
+    const WINNER_BETS_KEY = 'silvestr_winner_bets_v1';
+    const WINNER_BET_GAMES = ['stickyhands', 'healthgames', 'activity', 'paperplanes', 'kent'];
+
+    function createEmptyWinnerBetsState() {
+      const obj = {};
+      WINNER_BET_GAMES.forEach(g => {
+        obj[g] = { stake: 1, picks: {} };
+      });
+      return obj;
+    }
+
+    function sanitizeWinnerBetsState(raw) {
+      const clean = createEmptyWinnerBetsState();
+      if (!raw || typeof raw !== 'object') return clean;
+      WINNER_BET_GAMES.forEach(g => {
+        if (raw[g] && typeof raw[g] === 'object') {
+          const st = Number(raw[g].stake);
+          clean[g].stake = st > 0 ? roundPts(st) : 1;
+          clean[g].picks = (raw[g].picks && typeof raw[g].picks === 'object') ? { ...raw[g].picks } : {};
+        }
+      });
+      return clean;
+    }
+
+    function loadWinnerBetsState() {
+      try {
+        const raw = localStorage.getItem(WINNER_BETS_KEY);
+        if (raw) return sanitizeWinnerBetsState(JSON.parse(raw));
+      } catch (e) {}
+      return createEmptyWinnerBetsState();
+    }
+
+    let winnerBetsState = loadWinnerBetsState();
+
+    function saveWinnerBetsState() {
+      try {
+        localStorage.setItem(WINNER_BETS_KEY, JSON.stringify(winnerBetsState));
+      } catch (e) {}
+    }
+
+    function resetAllWinnerBets() {
+      winnerBetsState = createEmptyWinnerBetsState();
+      saveWinnerBetsState();
+    }
+
+    // Vrátí seznam možností (koho lze vsadit) a pole vítězných klíčů (pokud je hra dohraná)
+    function getWinnerBetContext(discId) {
+      const players = getOlympicPlayerNames();
+      if (discId === 'stickyhands') {
+        const options = players.map((n, i) => ({ key: String(i), label: n }));
+        let winners = null;
+        if (shState.active && shState.history.length >= shState.totalRounds && shState.totalRounds > 0) {
+          const counts = [0, 0, 0, 0, 0, 0, 0, 0];
+          shState.history.forEach(i => { if (counts[i] !== undefined) counts[i] = roundPts(counts[i] + scoringConfig.sh.catchPts); });
+          const maxScore = Math.max(...counts);
+          winners = counts.map((c, i) => c === maxScore ? String(i) : null).filter(Boolean);
+        }
+        return { ready: true, options, winners, accent: 'violet', title: 'Sázky na vítěze • Lepicí ruce' };
+      }
+      if (discId === 'healthgames') {
+        const options = players.map((n, i) => ({ key: String(i), label: n }));
+        const winners = hgState.finishOrder.length > 0 ? [String(hgState.finishOrder[0].playerIdx)] : null;
+        return { ready: true, options, winners, accent: 'sky', title: 'Sázky na 1. místo • Hry na zdraví' };
+      }
+      if (discId === 'activity') {
+        const ready = actState.teams.length === 4;
+        const options = ready ? actState.teams.map(t => ({
+          key: String(t.id),
+          label: `${t.members[0]} & ${t.members[1]}`
+        })) : [];
+        const winners = (ready && actState.finishOrder.length > 0) ? [String(actState.finishOrder[0].teamId)] : null;
+        return { ready, options, winners, accent: 'pink', title: 'Sázky na vítěznou dvojici • Aktivity' };
+      }
+      if (discId === 'paperplanes') {
+        const options = players.map((n, i) => ({ key: String(i), label: n }));
+        let winners = null;
+        if (ppState.phase === 'podium' && ppState.rounds.length > 0) {
+          const totals = getPpTotals();
+          const maxPts = Math.max(...totals.map(t => t.points));
+          winners = totals.map((t, i) => t.points === maxPts ? String(i) : null).filter(Boolean);
+        }
+        return { ready: true, options, winners, accent: 'teal', title: 'Sázky na celkového vítěze • Vlaštovky' };
+      }
+      if (discId === 'kent') {
+        const ready = kentState.teams.length === 4;
+        const options = ready ? kentState.teams.map(t => ({
+          key: String(t.id),
+          label: `${t.members[0]} & ${t.members[1]}`
+        })) : [];
+        let winners = null;
+        if (ready && kentState.finished && kentState.history.length > 0) {
+          const scores = { 0: 0, 1: 0, 2: 0, 3: 0 };
+          kentState.history.forEach(h => { if (scores[h.teamId] !== undefined) scores[h.teamId] = roundPts(scores[h.teamId] + scoringConfig.kent.winPts); });
+          const maxS = Math.max(...Object.values(scores));
+          winners = kentState.teams.filter(t => scores[t.id] === maxS).map(t => String(t.id));
+        }
+        return { ready, options, winners, accent: 'indigo', title: 'Sázky na vítěznou dvojici • Kent' };
+      }
+      return { ready: false, options: [], winners: null, accent: 'amber', title: 'Sázky' };
+    }
+
+    function computeWinnerBetsForGame(discId) {
+      const cfg = winnerBetsState[discId] || { stake: 1, picks: {} };
+      const stake = Number(cfg.stake) > 0 ? roundPts(cfg.stake) : 1;
+      const picks = cfg.picks || {};
+      const ctx = getWinnerBetContext(discId);
+      const stats = Array.from({ length: 8 }, () => ({ delta: 0, won: false, lost: false, pickedKey: null }));
+      let placedCount = 0;
+      let evaluatedCount = 0;
+
+      for (let i = 0; i < 8; i++) {
+        const pk = picks[i];
+        if (pk !== undefined && pk !== null && pk !== '') {
+          placedCount++;
+          stats[i].pickedKey = String(pk);
+          if (ctx.winners && ctx.winners.length > 0) {
+            evaluatedCount++;
+            if (ctx.winners.includes(String(pk))) {
+              stats[i].won = true;
+              stats[i].delta = stake;
+            } else {
+              stats[i].lost = true;
+              stats[i].delta = -stake;
+            }
+          }
+        }
+      }
+      return { stats, placedCount, evaluatedCount, stake, winners: ctx.winners };
+    }
+
+    function renderWinnerBetsBox(discId, containerId) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const ctx = getWinnerBetContext(discId);
+      if (!ctx.ready) {
+        container.innerHTML = '';
+        return;
+      }
+
+      if (!winnerBetsState[discId]) winnerBetsState[discId] = { stake: 1, picks: {} };
+      const cfg = winnerBetsState[discId];
+      const stake = Number(cfg.stake) > 0 ? roundPts(cfg.stake) : 1;
+      const res = computeWinnerBetsForGame(discId);
+      const players = getOlympicPlayerNames();
+      const isEvaluated = Boolean(ctx.winners && ctx.winners.length > 0);
+
+      const rowsHtml = players.map((pName, pIdx) => {
+        const st = res.stats[pIdx];
+        const picked = st.pickedKey || '';
+        let badgeHtml = '';
+        if (isEvaluated && picked) {
+          badgeHtml = st.won
+            ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-black shrink-0">✅ +${fmtPts(stake)} OB</span>`
+            : `<span class="px-2 py-0.5 rounded-lg bg-rose-500/25 text-rose-200 text-[11px] font-black shrink-0">🍺 Pije (−${fmtPts(stake)} OB)</span>`;
+        }
+
+        const optsHtml = `<option value="">– Nesází –</option>` + ctx.options.map(o =>
+          `<option value="${escapeHtml(o.key)}" ${picked === o.key ? 'selected' : ''}>${escapeHtml(o.label)}</option>`
+        ).join('');
+
+        return `
+          <div class="rounded-2xl p-2.5 bg-slate-900/80 border ${
+            st.won ? 'border-emerald-400/50 bg-emerald-500/10' : st.lost ? 'border-rose-400/45 bg-rose-500/10' : 'border-white/10'
+          } flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-1.5">
+              <span class="text-xs font-black text-white truncate">${escapeHtml(pName)}</span>
+              ${badgeHtml}
+            </div>
+            <select data-wb-player="${pIdx}" class="w-full px-2.5 py-2 rounded-xl bg-slate-950 border border-white/15 text-xs font-bold text-slate-200 focus:outline-none focus:border-amber-400">
+              ${optsHtml}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="glass rounded-3xl p-4 sm:p-5 border border-amber-400/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <span>🎰</span> ${escapeHtml(ctx.title)}
+              </h3>
+              <p class="text-[11px] text-slate-400">Dobrovolný tip před koncem hry • Výhra = +${fmtPts(stake)} OB • Prohra = −${fmtPts(stake)} OB a pije 🍺</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select data-wb-stake="1" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-xs font-bold text-amber-200 focus:outline-none focus:border-amber-400">
+                <option value="0.5" ${stake === 0.5 ? 'selected' : ''}>Sázka: ±0,5 OB</option>
+                <option value="1" ${stake === 1 ? 'selected' : ''}>Sázka: ±1 OB</option>
+                <option value="2" ${stake === 2 ? 'selected' : ''}>Sázka: ±2 OB</option>
+                <option value="3" ${stake === 3 ? 'selected' : ''}>Sázka: ±3 OB</option>
+              </select>
+              ${res.placedCount > 0 ? `<button type="button" data-wb-clear="1" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-500/25 border border-white/10 text-slate-300 text-xs font-bold transition active:scale-95">↺ Smazat sázky</button>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${rowsHtml}
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('select[data-wb-player]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const pIdx = Number(sel.dataset.wbPlayer);
+          const val = sel.value;
+          if (!val) delete winnerBetsState[discId].picks[pIdx];
+          else winnerBetsState[discId].picks[pIdx] = val;
+          saveWinnerBetsState();
+          if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+          soundTick();
+          renderWinnerBetsBox(discId, containerId);
+        });
+      });
+
+      const stakeSel = container.querySelector('select[data-wb-stake]');
+      if (stakeSel) {
+        stakeSel.addEventListener('change', () => {
+          winnerBetsState[discId].stake = roundPts(Number(stakeSel.value) || 1);
+          saveWinnerBetsState();
+          if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+          soundTick();
+          renderWinnerBetsBox(discId, containerId);
+          showToast(`🎰 Sázka nastavena na ±${fmtPts(winnerBetsState[discId].stake)} OB.`);
+        });
+      }
+
+      const clearBtn = container.querySelector('button[data-wb-clear]');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          winnerBetsState[discId].picks = {};
+          saveWinnerBetsState();
+          if (typeof refreshOlympicDisplays === 'function') refreshOlympicDisplays();
+          soundTick();
+          renderWinnerBetsBox(discId, containerId);
+          showToast('↺ Sázky pro tuto hru byly vymazány.');
+        });
+      }
+    }
   </script>
 </body>
 </html>
